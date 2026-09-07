@@ -1,0 +1,57 @@
+# PROGRESS
+
+Updated: 2026-09-07
+
+以下仅记录已发生事项。CONFIRMED 表示资料有明确记录，不代表本次重新验证了论文实验。
+
+## 已完成的文献与提案工作
+
+**First-round literature survey and proposal synthesis completed.** 此处仅指已有首轮阅读记录、主题综合与提案草稿；不表示 literature review 正式完成、所有原文证据核验完成、研究 gap 最终验证或导师批准当前 RQ。
+
+- **CONFIRMED**：B 已有从 DPR / Original RAG 到现代流水线、诊断、chunking、长上下文和 adaptive routing 的主题式文献地图。
+- **CONFIRMED**：2026-08-23 的 Reading Status 记录十篇文献首轮完成，包括 DPR、Original RAG、Best Practices、RAGChecker、两篇 segmentation/chunking 工作、Late Chunking、Stronger Baselines、RAG or Long-Context LLMs、Adaptive-RAG；Best Practices 另记录汇报完成。SELF-RAG 记为此前学习过。
+- **边界**：这确认阅读记录已存在，不确认全部原文证据已核实。Survey Matrix 的主表仍为空，DPR source note 标为 needs-verification，Scope / Gap / Positioning 仍有占位。因此不能报告“完整 literature review 已完成”。
+- **CONFIRMED**：A 已有题为 Diagnosing Post-Retrieval Failure from Internal LLM States 的提案正文，包括 Abstract、Introduction、Expected Contributions、Preliminaries、Proposed Method、Related Work、Evaluation Plan、Conclusion，以及 TikZ 框架图。
+- **CONFIRMED**：A 已写出 RQ1（已知失败中的生成后 EI/EU 可分性）与 RQ2（分类对恢复动作选择的效用），EI/EU/OTHER 操作定义、表征对照、暂定 HotpotQA 配对设计、baseline 和指标计划。
+- **CONFIRMED**：A 的 bibliography 包含 21 条引用，正文引用集合与其一致。引用存在不代表逐篇精读或本次完成了外部元数据校验。
+
+## 已发生的方向调整
+
+- **2026-08-19，CONFIRMED（B/Dashboard 记录）**：反馈指出 Best Practices 路线偏经验配置比较，需增强 explanatory / mechanistic understanding。
+- **2026-08-23，CONFIRMED（B/Dashboard、Literature Map、Candidate Research Questions）**：由 chunking optimization 转向 adaptive external-knowledge access，探索 predictive routing + post-retrieval reflection；当时明确无最终确认 gap。
+- **日期未报告，CONFIRMED（A/Introduction）**：现有提案已收窄到已知失败样本中的 post-generation EI/EU 分类；不把通用 hidden-state probing / routing 当作创新本身。形成日期和批准情况仍待确认。
+
+## 实现、实验与结果
+
+**No implementation/experimental result has been verified yet.**
+
+- 本次检查的 A/B 文件清单中未发现 Python 实验代码、notebook 或实验结果记录。
+- 本次没有创建实验代码，也没有运行训练、推理、评测或恢复实验。
+- 提案中的数据构造、probe、指标、对照及恢复分支是设计，不是已实现模块或实验结果。
+- 未找到可确认的历史失败实验；不能据此判断其他路径是否存在实现或运行记录。
+
+## 2026-09-06：正式仓库初始化
+
+- 创建本地主仓库 Adaptive-RAG-Research 并初始化 Git。
+- 建立 README、四份状态/决策文档，以及 proposal、experiments、src、results 目录。
+- 将源 A 的 main.tex、proposal_body.tex、references.bib、IEEEtran.cls、README.md 原样复制到 proposal/；B 仅用于只读提取背景和阅读状态。
+- experiments、src、results 仅含 .gitkeep，无实验内容。
+- 未建立 GitHub remote，未暂存或 commit；原资料保留原状。
+
+## 2026-09-07：第一次实验前状态清理
+
+- 明确 umbrella project 与 current focused study 两层范围，以及 controlled mechanistic / diagnostic pilot 的结论边界。
+- 显式记录 hidden-state extraction、A(q,y) 判定和资源配置的 OPEN QUESTION，未替用户决定协议。
+- 记录用户确认的 2026-09-22 Final Presentation 和约 3,000–4,000 words short paper；paper 截止日期仍未定。
+- 保留首轮文献综合与正式 gap 验证的区别，整理三阶段范围演变；未宣称导师批准。
+- 仅更新文档；未生成样本、实现实验代码、运行实验、配置 remote 或 commit。
+
+## 已知问题
+
+- B 内部阅读状态不同步，研究范围与 A 不同；本仓库保留差异并以 A 表述当前提案设计。
+- 模型、硬件、具体数据版本、标注协议、样本规模、恢复预算及评分细则未定。
+- 研究 gap 的新颖性、论文原文证据与导师批准状态尚需确认。
+- A 的图示与正文在 incorrect/unreliable、标签到动作的表达上存在歧义；见 PROJECT_CONTEXT.md。
+- 本轮未编译 LaTeX；复制源文件和引用完整性检查不等同于编译验证。
+
+来源：PROJECT_CONTEXT.md 中的 A/B 定义及对应文件；本次初始化操作。

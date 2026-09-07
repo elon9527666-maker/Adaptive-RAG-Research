@@ -1,0 +1,50 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Downloaded datasets and model artifacts (keep configs in experiments/)
+/data/raw/
+/data/downloads/
+/models/
+/checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.gguf
+
+# Generated experiment artifacts; curated results remain tracked
+/experiments/outputs/
+/results/raw/
+/results/runs/
+/runs/
+/wandb/
+
+# Temporary files and local metadata
+/tmp/
+/temp/
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.env
+.env.local
+
+# LaTeX build intermediates only
+/proposal/*.aux
+/proposal/*.log
+/proposal/*.out
+/proposal/*.bbl
+/proposal/*.blg
+/proposal/*.fls
+/proposal/*.fdb_latexmk
+/proposal/*.synctex.gz
