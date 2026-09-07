@@ -15,7 +15,7 @@
 
 `docs/PROJECT_CONTEXT.md`、`docs/PROGRESS.md`、`docs/NEXT_STEPS.md` 是项目状态的 **canonical source of truth**，供 ChatGPT、Codex 与未来 GitHub 协作共同使用。开始工作前阅读，完成工作后按证据更新。区分 CONFIRMED、USER-CONFIRMED、WORKING HYPOTHESIS、OPEN QUESTION；不得把计划写成成果。
 
-本仓库目前是本地 Git 仓库，尚未配置 GitHub remote，尚无提交；不会自动与 ChatGPT 或 GitHub 同步。
+本仓库已建立本地 Git 和 origin remote（https://github.com/elon9527666-maker/Adaptive-RAG-Research.git）。当前分支 main 与本地 origin/main 均指向基线提交 7efe5f6。用户于 2026-09-07 确认：GitHub 仓库为 private、default branch 为 main、基线已 push，且 ChatGPT 已成功读取 PROJECT_CONTEXT.md 与 NEXT_STEPS.md；这些远端属性及读取验证本轮未独立重验。状态维护遵循根目录 AGENTS.md；只有明确授权才 push。
 
 ## 目录
 

@@ -36,7 +36,7 @@ Updated: 2026-09-07
 - 建立 README、四份状态/决策文档，以及 proposal、experiments、src、results 目录。
 - 将源 A 的 main.tex、proposal_body.tex、references.bib、IEEEtran.cls、README.md 原样复制到 proposal/；B 仅用于只读提取背景和阅读状态。
 - experiments、src、results 仅含 .gitkeep，无实验内容。
-- 未建立 GitHub remote，未暂存或 commit；原资料保留原状。
+- 初始化当时仅建立本地目录与文档，原资料保留原状；后续基线提交和 GitHub 同步状态见下方记录。
 
 ## 2026-09-07：第一次实验前状态清理
 
@@ -44,7 +44,16 @@ Updated: 2026-09-07
 - 显式记录 hidden-state extraction、A(q,y) 判定和资源配置的 OPEN QUESTION，未替用户决定协议。
 - 记录用户确认的 2026-09-22 Final Presentation 和约 3,000–4,000 words short paper；paper 截止日期仍未定。
 - 保留首轮文献综合与正式 gap 验证的区别，整理三阶段范围演变；未宣称导师批准。
-- 仅更新文档；未生成样本、实现实验代码、运行实验、配置 remote 或 commit。
+- 该轮仅更新文档，未生成样本、实现实验代码或运行实验；Git 基线与同步为后续完成的独立事项，见下方记录。
+
+## 2026-09-07：GitHub 基线状态核实与维护协议
+
+- **CONFIRMED**：本地已有基线提交 7efe5f6（Initialize research context and proposal baseline）；当前 main 与本地 origin/main 一致，检查开始时 working tree clean。来源：git status、git branch -avv、git log。
+- **CONFIRMED**：origin 已指向 https://github.com/elon9527666-maker/Adaptive-RAG-Research.git。来源：git remote -v。
+- **USER-CONFIRMED**：仓库为 private、default branch 为 main、基线已 push；ChatGPT 已成功读取 PROJECT_CONTEXT.md 和 NEXT_STEPS.md。来源：2026-09-07 用户明确确认；本轮未联网复验。
+- 创建根目录 AGENTS.md，规定重要任务前状态恢复、工作中证据分类、任务后文档维护及 Git 同步规则。
+- 修正 PROJECT_CONTEXT.md、PROGRESS.md 和 README.md 中过期的基础设施描述，保留早期操作的历史语境及证据来源。
+- 本轮没有修改 research questions 或实验协议，没有创建实验代码，也未 commit 或 push。
 
 ## 已知问题
 

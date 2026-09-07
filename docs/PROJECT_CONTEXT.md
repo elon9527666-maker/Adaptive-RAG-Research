@@ -194,4 +194,13 @@ University of Auckland 三个月本科研究项目，导师记录为 Dr. Miao Qi
 
 No implementation/experimental result has been verified yet.
 
-2026-09-06 已建立文档、复制提案并初始化本地 Git；2026-09-07 仅清理实验前状态文档。没有创建实验代码、运行实验、创建 GitHub remote 或提交。
+2026-09-06 已建立文档、复制提案并初始化本地 Git；2026-09-07 已清理实验前状态文档。尚未验证到实验实现或运行结果。
+
+## 12. Current infrastructure status
+
+- **CONFIRMED（2026-09-07，本地 Git）**：Local Git repository 已建立，当前分支为 main，origin 为 https://github.com/elon9527666-maker/Adaptive-RAG-Research.git。
+- **CONFIRMED（本地 Git）**：基线提交为 7efe5f6（Initialize research context and proposal baseline），本地 main 与 origin/main 指向同一提交。
+- **USER-CONFIRMED（2026-09-07）**：GitHub private repository 为 elon9527666-maker/Adaptive-RAG-Research，default branch 为 main，初始基线已 push。
+- **USER-CONFIRMED（2026-09-07）**：ChatGPT 已验证可从 GitHub 读取 PROJECT_CONTEXT.md 和 NEXT_STEPS.md。
+- 本轮依据本地 git status、git branch -avv、git remote -v、git log，以及用户确认核实；未联网重验远端可见性、默认分支或 ChatGPT 读取能力。
+- 项目状态维护遵循根目录 AGENTS.md：重要任务前阅读四份状态文档，有实质变化时按证据更新；不得把会话记忆作为唯一依据，不自行 push。
