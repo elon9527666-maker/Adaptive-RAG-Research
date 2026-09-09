@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT
 
-Updated: 2026-09-07
+Updated: 2026-09-09
 
 ## 1. 状态与证据约定
 
@@ -12,7 +12,8 @@ Updated: 2026-09-07
 
 ## 2. 来源及适用范围
 
-- **A**：原始提案目录 `C:\Users\35526\Documents\Codex\2026-09-04\cho\outputs\ieee_adaptive_rag_proposal`。正文、入口和参考文献已原样复制为本仓库 `proposal/proposal_body.tex`、`proposal/main.tex`、`proposal/references.bib`，并保留 README 和 IEEEtran.cls。
+- **A（历史来源）**：原始提案目录 `C:\Users\35526\Documents\Codex\2026-09-04\cho\outputs\ieee_adaptive_rag_proposal`。2026-09-06 曾将正文、入口和参考文献复制到本仓库；当前文件已由后续修订替代。
+- **C（当前修订稿）**：`proposal/main.tex` 与 `proposal/proposal_body.tex` 当前为 v1.4。v1.2--v1.4 变更见对应 `REVISION_NOTES`；v1.3 的逐项审阅要求见 `docs/PROPOSAL_V1_3_SUPERVISOR_REVIEW.md`。历史 PDF 与当前 v1.4 PDF 均保留在 `proposal/`。
 - **B**：Obsidian 目录 `C:\Users\35526\Documents\Obsidian Vault\paper-reading\proposal`。本次只读，未整体导入。
 - **CONFIRMED**：A 包含具体研究提案；B 同时保留早期方向、2026-08-23 阅读与方向记录及未填完的模板。
 - 依用户指定，本文以 A 描述当前提案设计，以 B 补充背景与演变；不把 B 的旧候选问题自动并入当前研究范围。
@@ -24,12 +25,14 @@ Updated: 2026-09-07
 
 **CONFIRMED — 当前提案内容**（A：Introduction、Expected Contributions；main.tex）：
 
-题目为 **Diagnosing Post-Retrieval Failure from Internal LLM States**。研究初次 RAG 回答已经被独立判定为错误后，生成后内部状态能否区分两类独立标注的证据条件，并检验这种分类能否帮助选择恢复动作。
+当前题目为 **Distinguishing Evidence Insufficiency from Evidence-Sufficient Errors in RAG Using Post-Generation LLM States**。研究初次 RAG 回答已经被独立判定为错误后，生成后内部状态能否区分两类独立标注的证据条件，并检验这种分类能否帮助选择恢复动作。
 
 - **RQ1**：Among RAG attempts known to be incorrect, can post-generation internal states distinguish contexts independently labeled as evidence-insufficient from contexts labeled as evidence-sufficient?
 - **RQ2**：Can this classification improve recovery-action selection when additional retrieval and evidence-grounded reasoning or verification are both evaluated on each failure?
 
-拟议贡献是问题形式化、表征层面的可分性检验、恢复动作效用评估；这些是提案目标，不是已有成果。当前阶段为提案与实验协议准备。
+拟议贡献是明确标签/纳入规则下的受控诊断程序、匹配的生成前/生成后/可观察特征增量预测比较，以及恢复动作效用评估。v1.4 明确采用标准 probe 组件，不把 post-generation timing、pooling 或线性 readout 本身包装成新方法。这些是提案目标，不是已有成果；当前阶段仍为提案与实验协议准备。
+
+**CONFIRMED（文稿状态，2026-09-09）**：v1.4 新增近邻方法与 baseline 对照表、区分外部真值 $z$ 与预测 $p$ 的诊断图，以及贯穿标签、预测和配对恢复评估的虚构案例；压缩 decoding 操作说明，并明确匹配文本对照、单人审核限制、工程 smoke 与状态采集路径边界。六页 PDF 已编译并逐页检查；21 个引用键解析完整。此为文稿 QA，不是研究验证或导师批准。
 
 ## 4. Adaptive RAG 背景与方向演变
 

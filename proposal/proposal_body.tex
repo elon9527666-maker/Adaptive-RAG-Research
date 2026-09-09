@@ -1,157 +1,210 @@
-% Proposal body draft.
-% This file is intentionally document-class agnostic so it can be inserted
-% into the user's Overleaf template once the template is available.
-
+% v1.4 revision draft, 2026-09-09. No formal experiments have been run.
 \begin{abstract}
-Retrieval-augmented generation (RAG) may produce an incorrect answer when the retrieved context lacks necessary evidence or when sufficient evidence is present but the model still answers incorrectly. These conditions have the same observable outcome but may benefit from different recovery actions. Existing work has studied context sufficiency, hidden-state retrieval control, failure-aware routing, and adaptive recovery. However, it remains unclear whether post-generation internal states themselves distinguish independently annotated evidence-insufficient cases from evidence-sufficient-but-incorrect cases. This proposal formulates that distinction as a controlled post-retrieval classification problem. It further evaluates whether the classification helps select between additional retrieval and evidence-grounded reasoning or verification, without assuming in advance that either action is always optimal for a particular label. The study focuses on two analytically useful conditions rather than claiming an exhaustive taxonomy or causal explanation of RAG failures.
+An incorrect retrieval-augmented generation (RAG) answer can occur when the supplied context lacks necessary evidence or when sufficient evidence is present but the generator still answers incorrectly. We propose a controlled diagnostic pilot that tests whether internal representations distinguish these conditions within independently verified failed attempts. The method constructs paired evidence conditions, assigns sufficiency labels independently of model outputs, and compares layer-wise linear probes on pre-answer and post-answer representations. Matched observable baselines and surface-cue controls test whether generation provides additional diagnostic information. A secondary evaluation uses the predicted evidence-condition score to select between additional retrieval and evidence verification and answer revision, with both interventions evaluated on every retained failure. We specify a candidate validation-selected policy and keep test outcomes exclusive to evaluation. The intended contribution is an auditable diagnostic method and a test of its incremental value, not a claim that hidden-state probing itself is new. This is a proposed study: implementation, results, and the remaining operational choices have not yet been verified.
 \end{abstract}
 
 \section{Introduction}
+RAG combines parametric generation with external evidence \cite{lewis2020rag}. Retrieving documents, however, does not guarantee that they contain the support needed for a particular answer, or that the generator will use that support successfully. Context sufficiency and answer correctness must therefore be distinguished \cite{joren2024sufficient}. Among incorrect answers, an evidence-insufficient context and a sufficient context can produce the same observable outcome while suggesting different recovery opportunities.
 
-Retrieval-augmented generation (RAG) combines parametric generation with non-parametric external memory to improve knowledge-intensive language tasks \cite{lewis2020rag}. However, retrieval does not by itself guarantee a correct answer. An incorrect RAG response may arise because the retrieved context does not contain the evidence needed to answer the query. It may also arise when the required evidence is already present but the model fails to identify, integrate, or reason over it correctly. Prior analysis has shown that context sufficiency and answer correctness are related but distinct properties: models can fail even under sufficient context and can answer incorrectly rather than abstain under insufficient context \cite{joren2024sufficient}.
-
-This distinction matters because the two conditions suggest different recovery hypotheses. If the current context is insufficient, further retrieval or query reformulation may add the missing evidence. If the context is sufficient but the answer is still wrong, evidence-grounded re-reasoning, reflection, or verification may be more useful than simply adding documents. These mappings are plausible rather than guaranteed, so their utility must be tested by applying both recovery types to the same failures.
-
-Recent work provides several important parts of this picture. Adaptive-RAG routes queries according to predicted question complexity \cite{jeong2024adaptive}, while SeaKR, CtrlA, and Probing-RAG use internal uncertainty or representations to control retrieval \cite{yao2025seakr,huanshuo2025ctrla,baek2025probing}. Decomposed internal uncertainty has also been used to route between retrieval and additional reasoning before retrieval \cite{dey2026interpretable}. Internal activations and attention-derived features can identify whether provided evidence is sufficient, insufficient, or conflicting before an answer is produced \cite{huq2026knowing}. Separately, failure-oriented RAG studies distinguish information insufficiency from faulty reasoning \cite{he2025sufficiency}, while diagnosis-and-repair systems use observable query, context, and response features to choose corrective actions \cite{hashemifar2026diagnosing}. These studies establish that failure taxonomies, internal-state probing, and adaptive recovery are not new in isolation.
-
-Skill-RAG is especially close because it combines hidden-state probing with post-retrieval failure-aware routing \cite{wei2026skillrag}. Its probe gates retrieval and detects stalled states, whereas a prompt-based textual router diagnoses the underlying misalignment and selects a corrective retrieval skill. The unresolved question is therefore narrower: among responses independently verified as incorrect, do post-generation internal states themselves distinguish contexts labeled evidence-insufficient from those labeled evidence-sufficient? We refer to this as \emph{post-retrieval internal failure-condition classification}; the term does not imply that a decodable representation proves a causal mechanism.
-
-The primary research question is:
-
+The umbrella project concerns adaptive external-knowledge access. The present study is narrower: it investigates evidence conditions after an initial RAG attempt is independently known to be incorrect. It does not compare adaptive retrieval strategies in general or attempt online error detection. The primary and secondary questions remain:
 \begin{quote}
 \textbf{RQ1:} Among RAG attempts known to be incorrect, can post-generation internal states distinguish contexts independently labeled as evidence-insufficient from contexts labeled as evidence-sufficient?
 \end{quote}
-
-A secondary, application-oriented question is:
-
 \begin{quote}
 \textbf{RQ2:} Can this classification improve recovery-action selection when additional retrieval and evidence-grounded reasoning or verification are both evaluated on each failure?
 \end{quote}
 
-The proposed research does not claim novelty for hidden-state probing, failure-aware routing, or Search-versus-Think control. Its intended contribution is the narrower scientific test of whether post-generation internal states distinguish independently annotated evidence conditions within a known-failure subset.
+Several existing methods make this a demanding comparison. Probing-RAG already pools generated rationale and answer states to control additional retrieval \cite{baek2025probing}. Knowing Before Answering classifies evidence states using internal features extracted before answering \cite{huq2026knowing}. Skill-RAG combines a correctness-trained hidden-state probe with a prompt-based failure router \cite{wei2026skillrag}. Consequently, neither post-generation timing nor a lightweight probe establishes novelty. Table~\ref{tab:closest} makes the shared components and narrower test explicit. The proposed claim is limited to incremental predictive value under matched feature access and readout budgets; it is not proof that generation creates evidence, that internal states cause the error, or that the field lacks related work.
 
-\section{Expected Contributions}
-
-The proposed work is expected to make three contributions:
-
+\subsection{Expected Contributions}
+The proposed work will develop and evaluate:
 \begin{enumerate}
-    \item \textbf{Problem formulation.} It formulates post-retrieval failure-condition classification as a decision problem within adaptive RAG.
-    \item \textbf{Representation-level investigation.} It examines whether independently annotated evidence insufficiency is separable from evidence-sufficient-but-incorrect cases in post-generation internal states.
-    \item \textbf{Recovery-utility evaluation.} It tests whether the predicted condition improves action selection over fixed recovery strategies, without assuming a deterministic label-to-action mapping.
+\item \textbf{A controlled diagnostic procedure:} explicit evidence labels and known-failure eligibility, followed by standard layer-wise probes whose feature access and readout are compared directly with prior methods.
+\item \textbf{An incremental-prediction analysis:} matched comparisons of pre-answer, post-answer, and visible $q/C/\hat y$ features, supported by surface-cue controls and uncertainty estimates.
+\item \textbf{A recovery-utility evaluation:} a validation-selected diagnostic policy compared with fixed recovery actions and an offline oracle, without assuming a universally correct label-to-action mapping.
 \end{enumerate}
+These are intended deliverables, not completed experiments. Merely naming or formulating the classification problem is not claimed as a standalone methodological contribution.
+
+\begin{table*}[t]
+\centering
+\caption{Nearest-method and baseline comparison. ``This study'' adopts standard probing components; the research test differs in supervision, eligible sample, and matched comparisons rather than in a new probe architecture.}
+\label{tab:closest}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{1.8cm}p{2.35cm}p{2.65cm}p{2.55cm}p{3.25cm}p{3.15cm}@{}}
+\toprule
+Method & Feature access & Token span / processing & Readout or router & Supervision and sample & Role in this proposal \\
+\midrule
+Probing-RAG \cite{baek2025probing} & Post-generation hidden states & Generated rationale and answer; mean pooling and normalization & Probe used to decide whether to retrieve again & Correctness-derived retrieval supervision; not restricted to independently labeled EI/EU failures & Prior component/adaptation, not a novelty claim or full-controller reproduction \\
+Knowing Before Answering \cite{huq2026knowing} & Pre-answer hidden states & Last prompt token; layer-wise features & Logistic regression (plus attention-feature analyses) & Evidence-condition classification before answering & Matched pre-answer comparator on the same retained failures \\
+Skill-RAG \cite{wei2026skillrag} & Hidden-state gate plus visible reasoning, answer, and evidence & Correctness feature for the gate; textual failure description for routing & Correctness probe plus prompt-based skill router & Correctness supervision and repair-skill choice & Closest failure-handling contrast; not an EI/EU readout baseline \\
+Matched text-only & Visible $q,C,\hat y$; no hidden states & Predeclared text/lexical features with identical information scope across splits & Linear readout with the same tuning budget & The same EI/EU labels and $A=0$ attempts as the state probe & Tests whether any gain exceeds visible answer/context information \\
+This study & Pre- and post-answer hidden states from one initial sequence & Final pre-answer token, answer-only mean, and final answer token; train-fitted processing & Layer-wise logistic regression; MLP only as sensitivity analysis & Independent $S$ labels within independently verified $A=0$ attempts & Tests controlled EI/EU separability and downstream recovery utility \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+If a Probing-RAG-style adaptation and the proposed answer-mean probe use the same generated span, processing and readout, they will be reported once as an adopted prior component rather than as two baselines. If token spans differ, they must be extracted from the same predeclared initial sequence with fixed answer boundaries; a comparison that changes the generated rationale or answer would also change $\hat y$, eligibility and the sample, so it cannot isolate the probing method.
 
 \section{Preliminaries}
+\subsection{Established RAG Components and Offline Evaluation}
+Let $q$ be a query, $\mathcal{D}$ a corpus, and $C=R(q,\mathcal{D})$ the context selected by retriever $R$. A fixed generator $M$ produces $\hat y=M(q,C)$. Retrieval and generation are established components of a RAG pipeline \cite{lewis2020rag}; their exact implementations remain to be selected. In the controlled pilot, constructed contexts replace the initial retriever output to manipulate evidence availability. This substitution must not be confused with sampling the natural retriever's failure distribution.
 
-\subsection{Post-Retrieval RAG Setting}
+Let $A(q,\hat y)\in\{0,1\}$ be independently assessed answer correctness. The study uses only $A=0$ attempts. The correctness evaluator and evidence annotator are offline evaluation instruments, not proposed online RAG components. Representations are associated with the fixed initial generated sequence; gold answers and evidence labels are never classifier input features.
 
-Let $q$ denote a query, $C = \{d_1, \ldots, d_k\}$ the context returned by an initial retrieval step, and $\hat{y}$ the response generated by an LLM conditioned on $(q,C)$. Let $A(q,\hat{y}) \in \{0,1\}$ be an independently evaluated answer-correctness indicator. This proposal conditions its main analysis on $A(q,\hat{y})=0$; online error detection is outside the initial scope.
-
-Let $H(q,C,\hat{y})$ denote internal representations collected from the generator during the initial attempt. Depending on the model architecture, these may include selected hidden activations or compact features derived from them. Internal states are treated as predictive evidence to be tested, not as proof of a causal mechanism.
-
-\subsection{Failure Definitions}
-
-Let $S(q,C) \in \{0,1,\bot\}$ be an evidence-sufficiency annotation produced independently of $H$ and $\hat{y}$. Here, $S=1$ means that the context contains explicit support sufficient to derive the reference answer, $S=0$ means that necessary support is absent, and $S=\bot$ marks cases that cannot be assigned reliably under the annotation protocol. The operational label is
-
+\subsection{Independent Evidence Labels}
+Let $S(q,C)\in\{0,1,\bot\}$ be assigned without inspecting $\hat y$ or its internal states. $S=1$ denotes explicit evidence sufficient to derive the reference answer, $S=0$ denotes absent necessary support, and $S=\bot$ denotes unresolved annotation. The primary labels are
 \begin{equation}
-z =
-\begin{cases}
-\mathrm{EI}, & A(q,\hat{y})=0 \land S(q,C)=0,\\
-\mathrm{EU}, & A(q,\hat{y})=0 \land S(q,C)=1,\\
-\mathrm{OTHER}, & A(q,\hat{y})=0 \land S(q,C)=\bot.
+z=\begin{cases}
+\mathrm{EI},&A(q,\hat y)=0\land S(q,C)=0,\\
+\mathrm{EU},&A(q,\hat y)=0\land S(q,C)=1.
 \end{cases}
-\label{eq:failure-labels}
 \end{equation}
+EI means evidence-insufficient; EU means evidence-sufficient-but-incorrect. EU is an evidence-utilization condition, not proof of a specific reasoning failure. Partial, conflicting, ambiguous, jointly caused, formatting, extraction, or annotation-uncertain cases are flagged OTHER and excluded from the primary binary analysis or reported separately. The adjudication rules for these cases must be frozen before formal sampling; the two labels do not exhaust RAG failures.
 
-The two target conditions are:
-
-\noindent\textbf{1) Evidence-insufficient condition (EI):}
-The response is incorrect and the independently annotated context lacks information necessary to support the reference answer.
-
-\vspace{0.4em}
-\noindent\textbf{2) Evidence-sufficient-but-incorrect condition (EU):}
-The response is incorrect even though the independently annotated context contains sufficient support for the reference answer. We use EU as shorthand for an evidence-utilization condition, not as proof that a specific reasoning mechanism caused the error.
-
-We study EI and EU as two controlled and analytically useful conditions, not as an exhaustive taxonomy of RAG failures. Partially sufficient, conflicting, ambiguous, jointly caused, answer-extraction, formatting, and annotation-uncertain cases receive the OTHER label and are excluded from the primary binary analysis or reported separately.
-
-\section{Proposed Method}
-
-Figure~\ref{fig:framework} separates established pipeline components from the proposed diagnostic component. The main study is explicitly conditioned on a response already known to be incorrect or unreliable; online error detection is not assumed. The central research test maps post-generation states to the operational EI/EU label, while the recovery branches evaluate utility only.
+\section{Proposed Diagnostic Method}
+\subsection{Overview and Worked Example}
+Figure~\ref{fig:framework} separates gold-label construction from prediction and distinguishes the two validation stages from the locked test evaluation. Training labels come from external audit; test-time prediction receives no gold label. Both recovery actions start from the same initial attempt.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-    node distance=0.34cm,
-    every node/.style={font=\scriptsize},
-    existing/.style={draw=gray!75, fill=gray!10, rounded corners=2pt,
-        align=center, text width=3.2cm, minimum height=0.55cm},
-    proposed/.style={draw=blue!70!black, very thick, dashed, fill=blue!8,
-        rounded corners=2pt, align=center, text width=3.2cm,
-        minimum height=0.72cm},
-    outcome/.style={draw=black!70, fill=white, rounded corners=2pt,
-        align=center, text width=1.48cm, minimum height=0.78cm},
-    action/.style={draw=gray!75, fill=gray!10, rounded corners=2pt,
-        align=center, text width=1.55cm, minimum height=0.82cm},
-    arrow/.style={-{Latex[length=1.8mm]}, line width=0.55pt}
+ node distance=0.16cm,
+ every node/.style={font=\scriptsize,align=center},
+ truth/.style={draw=black!65,fill=white,rounded corners,text width=1.50cm,minimum height=0.78cm},
+ state/.style={draw=gray!70,fill=gray!10,rounded corners,text width=1.50cm,minimum height=0.78cm},
+ proposed/.style={draw=blue!70!black,thick,dashed,fill=blue!5,rounded corners,text width=1.50cm,minimum height=0.78cm},
+ stage/.style={draw=blue!70!black,fill=blue!4,rounded corners,text width=2.05cm,minimum height=0.88cm},
+ action/.style={draw=black!65,fill=white,rounded corners,text width=1.58cm,minimum height=0.86cm},
+ arrow/.style={-{Latex[length=1.35mm]}},
+ trainarrow/.style={-{Latex[length=1.35mm]},dashed}
 ]
-\node[existing] (input) {Query $q$ + retrieved context $C$};
-\node[existing, below=of input] (rag) {Initial RAG attempt $\rightarrow$ response $\hat{y}$};
-\node[existing, below=of rag] (condition) {Study subset: response known incorrect / unreliable};
-\node[existing, below=of condition] (states) {Post-generation states $H(q,C,\hat{y})$};
-\node[proposed, below=of states] (diagnosis) {\textbf{Proposed: internal-state\\condition classifier}};
-\node[outcome, below=0.42cm of diagnosis.south, xshift=-0.86cm] (insuf) {EI: evidence\\insufficient};
-\node[outcome, below=0.42cm of diagnosis.south, xshift=0.86cm] (util) {EU: sufficient\\but incorrect};
-\node[action, below=of insuf] (retrieve) {Additional retrieval\\{\tiny evaluation only}};
-\node[action, below=of util] (reason) {Re-reason / verify\\{\tiny evaluation only}};
-\node[existing, below=0.45cm of $(retrieve.south)!0.5!(reason.south)$] (answer) {Revised answer};
+\node[anchor=west,font=\scriptsize\bfseries] at (-0.05,0.42) {(a) Gold truth and diagnostic prediction};
+\node[truth] (audit) at (0.75,-0.35) {External audit\\$A$ and $S$};
+\node[truth,right=of audit] (gold) {Gold label\\$z\in\{\mathrm{EI},\mathrm{EU}\}$};
+\node[state,right=of gold] (hidden) {Initial-sequence\\states $H$};
+\node[proposed,right=of hidden] (readout) {Feature $x$ $\rightarrow$\\linear readout};
+\node[proposed,below=0.18cm of readout] (pred) {Prediction\\$p_i=P(\mathrm{EI}\mid x_i)$};
+\draw[arrow] (audit)--(gold);
+\draw[arrow] (hidden)--(readout);
+\draw[arrow] (readout)--(pred);
+\draw[trainarrow] (gold.south) |- node[pos=0.72,above,font=\tiny]{train loss only} (readout.south);
+\node[below=0.02cm of pred,font=\tiny] {test: no gold input};
 
-\draw[arrow] (input) -- (rag);
-\draw[arrow] (rag) -- (condition);
-\draw[arrow] (condition) -- (states);
-\draw[arrow] (states) -- (diagnosis);
-\draw[arrow] (diagnosis.south) -- ++(0,-0.17) -| (insuf.north);
-\draw[arrow] (diagnosis.south) -- ++(0,-0.17) -| (util.north);
-\draw[arrow] (insuf) -- (retrieve);
-\draw[arrow] (util) -- (reason);
-\draw[arrow] (retrieve.south) -- ++(0,-0.16) -| (answer.north);
-\draw[arrow] (reason.south) -- ++(0,-0.16) -| (answer.north);
+\node[anchor=west,font=\scriptsize\bfseries] at (-0.05,-2.05) {(b) Selection and paired recovery evaluation};
+\node[stage] (probeval) at (1.10,-2.78) {Probe validation\\select feature/layer};
+\node[stage,right=0.22cm of probeval] (policyval) {Policy validation\\select $\tau$ from paired outcomes};
+\node[stage,right=0.22cm of policyval] (test) {Test\\lock probe and $\tau$};
+\draw[arrow] (probeval)--(policyval);
+\draw[arrow] (policyval)--(test);
+\node[state,below=0.28cm of policyval] (attempt) {Same initial\\$(q,C,\hat y)$};
+\node[action,below left=0.22cm and 0.10cm of attempt] (acta) {A: supplementary\\retrieval + EVAR};
+\node[action,below right=0.22cm and 0.10cm of attempt] (actb) {B: original-\\context EVAR};
+\node[truth,below=0.25cm of attempt,yshift=-0.98cm,text width=2.15cm] (compare) {Compare selected, fixed-action, and oracle outcomes};
+\draw[arrow] (test.south) |- (attempt.east);
+\draw[arrow] (attempt)--(acta);
+\draw[arrow] (attempt)--(actb);
+\draw[arrow] (acta)--(compare);
+\draw[arrow] (actb)--(compare);
 \end{tikzpicture}
-\caption{Proposed post-retrieval classification framework. Gray boxes denote established pipeline components. The blue dashed box is the proposed component. Recovery is included only to evaluate the utility of the classification.}
+\caption{Diagnosis and evaluation logic. Gold $z$ supervises training and scores held-out predictions; it is not a test-time input. Probe validation chooses the representation/readout, policy validation chooses $\tau$, and the locked test evaluates both actions from the same initial attempt. Blue boxes use standard probing components under investigation.}
 \label{fig:framework}
 \end{figure}
 
-\subsection{Problem Formulation}
+\noindent\textbf{Worked example (fictional; not an experiment).}
+Let the question be ``Where was the author of Book A born?'', the reference answer be Luma, and the hypothetical initial answer be Nero in both rows. Table~\ref{tab:example} traces external truth and model prediction separately. The shown scores are deliberately fictional and include errors; they are not computed from hidden vectors or assigned from the $C^+/C^-$ construction.
 
-We formulate the study as binary classification within the subset $A(q,\hat{y})=0$ and $S(q,C)\in\{0,1\}$. Given $(q,C,\hat{y})$ and internal representations $H(q,C,\hat{y})$, the classifier predicts
+\begin{table}[t]
+\centering
+\caption{Fictional label-to-prediction trace with $\tau=0.50$.}
+\label{tab:example}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.50cm}p{2.68cm}p{1.60cm}p{1.65cm}@{}}
+\toprule
+$C$ & Audited support in context & External truth & Illustrative probe output \\
+\midrule
+$C^+$ & Mira wrote Book A; Mira was born in Luma. & $A=0,S=1$; $z=\mathrm{EU}$ & $p_i=0.68$; predicts EI (wrong) \\
+$C^-$ & Mira wrote Book A; Mira lives near Orin; birthplace support absent. & $A=0,S=0$; $z=\mathrm{EI}$ & $p_i=0.32$; predicts EU (wrong) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
+The audit supplies $z$ without consulting $H$ or the score. At training time $z$ supplies the probe loss; at test time the trained probe maps $H\rightarrow x\rightarrow p_i$ and $z$ is revealed only for evaluation. A wrong prediction can route to the less promising action, but both A and B are still run offline from the same initial attempt, so selected, fixed-action and oracle outcomes remain measurable. No hidden vector, accuracy or recovery result is asserted by this example.
+
+\subsection{Evidence Construction and Failure Eligibility}
+The provisional dataset is HotpotQA, chosen because supporting-fact annotations provide a starting point for evidence auditing \cite{yang2018hotpotqa}. For each retained question, $C^+$ preserves the annotated support. $C^-$ removes one necessary supporting fact and substitutes a length-matched distractor while preserving document count and approximately preserving context length. Annotators must check that the removed fact is necessary and that no remaining passage or distractor supplies an alternative answer path. Supporting-fact annotations alone do not automatically prove minimal sufficiency.
+
+Question groups are split before fitting any model or preprocessing transform. Both contexts of a question remain in the same split, even if only one generated attempt is incorrect. After the fixed generator answers each context, independently evaluate $A$ and retain eligible failures individually. $C^+$ does not automatically yield EU: a correct answer is excluded. Likewise, a correct answer under $C^-$ is excluded from EI. Report the yield of each condition and every exclusion reason; do not manufacture a balanced failure set by changing correctness rules after generation.
+
+\noindent\textbf{Correctness protocol remains open.} Exact Match, token-level F1 and any threshold, normalized matching, LLM/human judgement, and multi-hop answer aliases are not yet selected. These rules directly determine membership in the primary sample and must be frozen before formal sample generation. The annotator instructions, adjudication procedure, dataset version, sample count and split sizes must be recorded with the data manifest.
+
+\subsection{Generation Settings and Preflight Validation}
+Decoding changes $\hat y$, eligibility under $A=0$, and post-generation states, so it is part of the experimental condition. An independent preflight set, excluded from all formal splits, will compare checkpoint-appropriate candidate settings while holding prompts, contexts, numerical precision and output limits fixed. Predeclare seeds for sampling; record termination, repetition, truncation, output validity, correctness and token cost. Select for valid, feasible task behaviour rather than EI/EU probe performance, then freeze one configuration for paired contexts. Each later sensitivity run must retain its own answer, correctness decision and states. Preflight size, acceptance criteria, seeds, decoding values and budgets remain open and belong in the protocol appendix.
+
+\subsection{Representations and Their Rationale}
+The minimal pilot retains one open-weight, instruction-tuned, decoder-only model in the 7--8B range. For attempt $i$, let $h_{i,\ell,t}$ be its state at layer $\ell$ and token position $t$. The three candidate feature families are
+\begin{align}
+x^{\mathrm{pre}}_{i,\ell}&=h_{i,\ell,t_{\mathrm{pre}}},\\
+x^{\mathrm{mean}}_{i,\ell}&=|T_i|^{-1}\sum_{t\in T_i}h_{i,\ell,t},\\
+x^{\mathrm{last}}_{i,\ell}&=h_{i,\ell,t_{\mathrm{last}}}.
+\end{align}
+Here $t_{\mathrm{pre}}$, the answer-token set $T_i$, and $t_{\mathrm{last}}$ must be resolved in the extraction protocol. The pre-answer feature provides a matched reference before a response is produced. Answer pooling summarises the generation trajectory, but may also encode verbosity or lexical shortcuts. The last-token feature is a compact alternative whose value must be established empirically. A layer-wise comparison asks where the distinction is accessible; it is not evidence that a layer causes the failure.
+
+\noindent\textbf{Extraction protocol remains open.} Specify the chat-template position, answer span/EOS rule, layer indexing and inclusion, masks, truncation and storage. The initial-sequence representations may come from online cached generation or identical-sequence offline full-forward recomputation, but one verified path must be used consistently across all formal splits; the two are not assumed numerically identical. The implementation must also distinguish a state used to predict a token from one after consuming it. Empty or truncated answers require an explicit validity rule before pooling.
+
+\subsection{Probe Fitting and Selection}
+For each feature family and Transformer layer, the proposed simple readout is binary logistic regression:
 \begin{equation}
-    z \in \{\mathrm{EI},\;\mathrm{EU}\}.
+p_{i,\ell}=\sigma(w_\ell^\top x_{i,\ell}+b_\ell),\qquad
+p_{i,\ell}\approx P(z_i=\mathrm{EI}\mid x_{i,\ell}).
 \end{equation}
+It is fitted on training labels using binary cross-entropy, with regularisation chosen on validation data. Any standardisation is fitted on training features only. The generator remains fixed. A linear readout tests whether a simple decision boundary can access the signal; a small MLP is reserved for sensitivity analysis rather than assumed necessary for the main result.
 
-The label denotes an independently annotated evidence condition, not a latent causal type inferred from the answer. The scientific objective is to determine whether EI and EU are systematically separable in model representations after controlling for superficial differences in questions, contexts, and answers.
+Use the same eligible attempts, grouped splits and tuning budget across feature families. Select the layer and regularisation by validation macro-F1; reserve a question-disjoint validation subset for recovery-policy selection. A fixed 0.5 threshold is the draft classification convention; recovery uses a separately selected threshold. Report layer-wise profiles as well as the selected model, and evaluate the locked choices once on the test split. The regularisation grid, any imbalance weighting and partition sizes remain to be frozen. A successful probe supports predictive separability only, not a causal diagnosis.
 
-\subsection{Internal-State Failure Diagnosis}
+\subsection{Matched Baselines and Shortcut Controls}
+Compare post-answer probes with pre-answer probes on the identical EI/EU task and tuning budget. A matched text-only comparator sees the same visible $q,C,\hat y$ as the state method but no hidden states; together with confidence, prompted sufficiency judgement, context-only classification, answer-entity presence and lexical overlap, it tests whether internal states add predictive value beyond observable content. Table~\ref{tab:closest} defines the Probing-RAG relationship and prevents an identical answer-mean feature from being counted twice. Gold-reference entity features, if used, are offline shortcut controls and must not be presented as deployable policy inputs.
 
-The minimal pilot will use one open-weight, instruction-tuned decoder-only LLM in the 7--8B range. Three representation groups will be compared: the final context-token state immediately before answer generation, mean-pooled states over generated answer tokens, and the final generated-token state. A separate linear probe will be trained at each layer; a small multilayer perceptron will be retained only as a sensitivity analysis. The pre-answer versus post-answer comparison is essential for testing whether generation contributes information beyond evidence-sufficiency detection alone.
+Use shuffled training labels and held-out question groups to check non-informative predictions. Length-matched replacement, overlap matching and answer-entity controls probe construction artifacts. If a control edits the context, recheck sufficiency and regenerate the answer before assigning the new attempt's correctness and features. Reusing a label after changing its evidence would invalidate the control. Baseline prompts, confidence definitions and feature access must be fixed and reported.
 
-Observable baselines will include answer confidence, prompted sufficiency judgments, context-only classification, answer-entity presence, and lexical overlap. Hidden-state probing is an established technique; the proposed element is the target setting---post-generation EI/EU classification within independently verified failures.
+\subsection{Candidate Diagnosis-Aware Recovery Policy}
+The proposed interventions are Action A, $a_R$ (supplement evidence and regenerate), and Action B, $a_V$ (\emph{Evidence Verification and Answer Revision}, EVAR). Both start independently from the same initial attempt $(q,C,\hat y)$, use the same fixed generator, and are evaluated on each retained policy-validation and test failure. These definitions are a proposed operational specification, not a frozen protocol.
 
-\subsection{Diagnosis-Aware Recovery}
+\noindent\textbf{Action B: original-context verification.} In one additional call, EVAR receives the question, unchanged numbered context and initial answer. Its candidate instruction is to identify required support, cite passage IDs that support or contradict the answer, keep a supported answer, revise only to a context-supported alternative, and otherwise output \textnormal{INSUFFICIENT\_EVIDENCE}. The output contains a brief evidence check and final answer/marker. B receives no new evidence, tools, reference answer, gold label or statement that the initial answer is wrong; it is neither an identical retry nor error-feedback correction. This constraint cannot prove parametric knowledge was unused. In the fictional example, $C^+$ could support Luma whereas $C^-$ could support only abstention; neither outcome is predicted or observed.
 
-For every retained failure, the evaluation will run both candidate interventions: additional retrieval and constrained evidence-grounded re-reasoning or verification. The empirically better action will be defined by corrected-answer accuracy and, when both succeed, lower cost. The classifier's action recommendation will then be compared with this oracle choice. This crossed design tests recovery usefulness rather than assuming that EI always requires retrieval or that EU always requires additional reasoning.
+\noindent\textbf{Action A and matched comparison.} Retrieve supplementary evidence, then apply the same EVAR instruction with the enlarged context, question and initial answer. Both branches share decoding, output format and maximum recovery-generation budget; retrieval and added-input costs are reported separately. Retrieval query, depth, assembly and truncation remain open. Because both branches generate, the contrast is access to supplementary evidence under matched revision instructions.
+
+An auxiliary direct retry uses the original input/instruction to measure another call without EVAR; it remains outside the two-action oracle. Under greedy decoding it is a repeatability control, while predeclared sampling seeds measure resampling gains. Repetition and budget matching remain open. The draft scoring sets abstention $u_i=0$ and reports its rate; marker, parsing and scoring require sign-off.
+
+The following is a \emph{working policy for review}, not a frozen experimental protocol:
+\begin{equation}
+\pi_\tau(p_i)=\begin{cases}a_R,&p_i\geq\tau,\\a_V,&p_i<\tau.\end{cases}
+\end{equation}
+Choose $\tau$ on policy validation to maximise recovered-answer accuracy, breaking ties by fewer generated tokens; include always-retrieve and always-verify. Also report retrieval calls and latency because tokens are an incomplete cost proxy. If the locked mapping loses to the best constant action, RQ2 has not shown useful routing; it must not be reversed after viewing test outcomes.
+
+Let $u_i(a)=A(q_i,\hat y_i^{(a)})$ and $c_i(a)$ be recovery-generated tokens. The offline oracle lexicographically maximises correctness and then minimises $c_i(a)$; exact ties accept either action. Action-selection accuracy uses this set-valued oracle, and accuracy regret is
+\begin{equation}
+\mathrm{Regret}=\frac{1}{n}\sum_i\left[\max_a u_i(a)-u_i(\pi_\tau(p_i))\right].
+\end{equation}
+Both-failed cases contribute zero regret but are reported separately. Oracle outcomes are unavailable to the test policy and serve only as an evaluation ceiling. All tie-break and policy rules remain draft proposals requiring sign-off.
 
 \section{Related Work}
+
 
 \subsection{Adaptive Retrieval Control}
 
 Adaptive-RAG predicts query complexity and selects among no-retrieval, single-step, and iterative retrieval strategies \cite{jeong2024adaptive}. This reduces unnecessary computation, but query complexity is a pre-retrieval property and does not explain why a completed RAG attempt failed. A broad comparison of adaptive retrieval methods further finds that conventional uncertainty estimators can rival more elaborate pipelines in self-knowledge and efficiency \cite{moskvoretskii2025adaptive}. This result cautions against treating controller complexity as a contribution by itself and motivates comparisons with simple uncertainty baselines.
 
-SeaKR extracts self-aware uncertainty from internal states to trigger and re-rank retrieval \cite{yao2025seakr}; CtrlA uses representation directions associated with honesty and confidence to control retrieval timing \cite{huanshuo2025ctrla}; and Probing-RAG uses intermediate hidden states to determine whether additional retrieval is needed \cite{baek2025probing}. These methods strongly establish internal representations as useful control signals. However, their target is a generic retrieval decision, not attribution of an observed post-retrieval failure to evidence insufficiency versus failed evidence utilization.
+SeaKR extracts self-aware uncertainty from internal states to trigger and re-rank retrieval \cite{yao2025seakr}; CtrlA uses representation directions associated with honesty and confidence to control retrieval timing \cite{huanshuo2025ctrla}; and Probing-RAG pools hidden states of generated rationale and answer tokens to determine whether additional retrieval is needed \cite{baek2025probing}. These methods strongly establish internal representations as useful control signals. However, their target is a generic retrieval decision, rather than direct classification of independently annotated EI/EU conditions within a known-failure subset. Post-generation feature timing is therefore shared with Probing-RAG, not a novelty claim.
 
-Skill-RAG moves closer to post-retrieval failure handling by coupling a hidden-state prober with a prompt-based skill router \cite{wei2026skillrag}. The prober detects whether generation or retrieval has stalled, while the textual router diagnoses query--evidence misalignment and selects among corrective retrieval skills. Our proposal asks a different representation-level question: whether post-generation states themselves distinguish independently annotated EI from EU cases, including failures under sufficient evidence.
+Skill-RAG moves closer to post-retrieval failure handling by coupling a hidden-state prober with a prompt-based skill router \cite{wei2026skillrag}. Its prober is trained using answer-correctness labels; the textual router receives the failed reasoning, answer and evidence to diagnose misalignment and select corrective retrieval skills. Our proposal asks a different representation-level question: whether post-generation states themselves distinguish independently annotated EI from EU cases, including failures under sufficient evidence.
 
 \subsection{Evidence Sufficiency and RAG Failure Diagnosis}
 
-Evidence sufficiency separates failures caused by inadequate context from failures that persist despite adequate context \cite{joren2024sufficient}. S2G-RAG judges whether an evolving evidence memory is sufficient and, when it is not, generates structured missing-information gaps for the next retrieval step \cite{li2026s2g}. Its controller is therefore highly relevant to the evidence-insufficient side of our taxonomy, but it is designed to continue retrieval rather than diagnose why a generator failed when sufficient evidence was already available. TIRESRAG-R1 explicitly identifies information insufficiency, faulty reasoning under sufficient information, and answer--reasoning inconsistency, then incorporates related reward signals into a think--retrieve--reflect framework \cite{he2025sufficiency}. Although its taxonomy is close to ours, the labels supervise trajectory training rather than test whether a failed generator's internal states encode the failure cause.
+Evidence sufficiency distinguishes inadequate-context conditions from failures that persist despite adequate context \cite{joren2024sufficient}. S2G-RAG judges whether an evolving evidence memory is sufficient and, when it is not, generates structured missing-information gaps for the next retrieval step \cite{li2026s2g}. Its controller is therefore highly relevant to the evidence-insufficient side of our taxonomy, but it is designed to continue retrieval rather than diagnose why a generator failed when sufficient evidence was already available. TIRESRAG-R1 explicitly identifies information insufficiency, faulty reasoning under sufficient information, and answer--reasoning inconsistency, then incorporates related reward signals into a think--retrieve--reflect framework \cite{he2025sufficiency}. Although its taxonomy is close to ours, the labels supervise trajectory training rather than test whether a failed generator's internal states separate independently annotated evidence conditions.
 
 RAGChecker provides fine-grained metrics for diagnosing retrieval and generation modules \cite{ru2024ragchecker}, and D2R-RAG uses observable signals from the query, evidence, and response to diagnose factual errors and select resource-aware repairs \cite{hashemifar2026diagnosing}. Both demonstrate the value of component-level diagnosis. Nevertheless, RAGChecker is an evaluation framework rather than an online internal-state attribution method, while D2R-RAG deliberately operates through black-box, externally observable signals. Our proposal instead asks whether the generator's own representations provide complementary diagnostic information.
 
@@ -159,22 +212,26 @@ RAGChecker provides fine-grained metrics for diagnosing retrieval and generation
 
 LLMs can exhibit useful self-evaluation signals about whether they know an answer \cite{kadavath2022know}, and knowledge-boundary research surveys a wider set of methods for identifying and mitigating gaps in parametric knowledge \cite{li2025knowledgeboundary}. Ni et al. further show that internal states support both pre-generation and post-generation confidence estimation \cite{ni2025internalstates}. These studies motivate representation-level diagnosis, but self-knowledge is not equivalent to evidence-grounded failure attribution: a model may possess little parametric knowledge yet receive sufficient retrieved evidence, or possess relevant knowledge while failing to use the supplied context.
 
-The closest internal-state evidence work is Knowing Before Answering, which uses hidden activations and attention-derived features to classify supplied evidence as sufficient, insufficient, or conflicting \cite{huq2026knowing}. Another close approach decomposes uncertainty into parametric knowledge insufficiency and knowledge ambiguity or conflict, routing the former to retrieval and the latter to additional reasoning \cite{dey2026interpretable}. The former predicts an evidence condition before answering, while the latter analyzes knowledge uncertainty before retrieval. Neither tests whether post-generation representations distinguish EI from EU within a known-failure subset under an independently defined sufficiency standard.
+Knowing Before Answering uses last-prompt-token internal features with layer-wise logistic regression, and also examines attention-derived features, to classify supplied evidence as sufficient, insufficient, or conflicting \cite{huq2026knowing}. Another close approach decomposes uncertainty into parametric knowledge insufficiency and knowledge ambiguity or conflict, routing the former to retrieval and the latter to additional reasoning \cite{dey2026interpretable}. The former predicts an evidence condition before answering, while the latter analyzes knowledge uncertainty before retrieval. This motivates a matched pre-answer comparison on our failure subset. Strong pre-answer performance alone would weaken any claim that generating an answer is necessary for diagnosis. The proposed comparison must establish incremental value rather than infer novelty from different terminology.
 
 \subsection{Search--Reasoning Policies and Recovery}
 
 Search-R1 and R-Search train models to interleave reasoning with search and learn effective multi-step interaction trajectories \cite{jin2025searchr1,zhao2025rsearch}. Search Wisely analyzes over-search and under-search and connects these behaviors to uncertainty about knowledge boundaries \cite{wu2025searchwisely}. These studies show that search decisions can be learned and that undifferentiated searching may be inefficient. However, policy learning does not by itself test whether a model's post-generation representation separates independently annotated evidence conditions for an incorrect answer.
 
-\section{Evaluation Plan}
 
-The pilot will use a multi-hop QA benchmark with explicit supporting-fact annotations, provisionally HotpotQA \cite{yang2018hotpotqa}. For each question, a minimally sufficient context $C^{+}$ will retain the annotated support. A paired insufficient context $C^{-}$ will remove one necessary supporting fact and replace it with a length-matched distractor, preserving document count and approximately preserving context length. Sufficiency labels will be assigned from the supporting-evidence protocol independently of the model response and the probe. Partial, conflicting, ambiguous, or annotation-uncertain cases will be marked OTHER.
+\section{Evaluation, Limitations and Feasibility}
+\subsection{Primary and Secondary Outcomes}
+For RQ1, report macro-F1, balanced accuracy and AUROC, taking EI as the positive class for AUROC. Use a proposed 95\% bootstrap confidence interval resampled at the original-question group level; compare pre-answer and post-answer scores using the same resampled groups. The resampling count remains to be frozen. Report class counts, condition-specific failure yields, excluded cases and layer-selection details. A post-answer advantage must survive matched baselines and shortcut controls to support the intended incremental-information claim.
 
-The $C^{+}/C^{-}$ pair for a question will remain in the same data split; train, validation, and test sets will be grouped by original question or question template. Answer-entity masking, lexical-overlap matching, and length-matched replacement will test whether a probe is exploiting surface cues. Negative controls will include shuffled labels, context-only classifiers, output-confidence baselines, prompted sufficiency judgments, and layer-wise comparisons.
+For RQ2, report action-selection accuracy, recovered QA accuracy, accuracy regret, recovery-generated tokens, retrieval count and latency. Include fixed retrieval, fixed EVAR and the two-action offline oracle; report the auxiliary direct-retry baseline separately. If the actions seldom differ in success, there may be little routing headroom even with a good EI/EU classifier. Report this outcome rather than interpreting classification accuracy as proof of recovery benefit.
 
-Primary classification metrics will be macro-F1, balanced accuracy, and AUROC with bootstrap confidence intervals. The pre-answer versus post-answer ablation will measure whether post-generation states add information. For RQ2, every failure will receive both recovery interventions. We will report action-selection accuracy, final QA accuracy, regret relative to an oracle action selector, retrieval count, generated tokens, and latency.
+\subsection{Scope of the Evidence}
+This is a controlled mechanistic/diagnostic pilot. Deleting a supporting fact and inserting a length-matched distractor can introduce synthetic shortcuts and does not model the complete distribution of natural retrieval failures. Evidence sufficiency is labeled without access to $\hat y/H$, and correctness is assessed separately, but the current resource plan has one human reviewer rather than independent multiple annotators. Concealed fields, a delayed second pass and exclusion of unresolved cases can reduce particular errors, not remove recall bias or support inter-rater agreement. Conditioning on $A=0$ changes the sample distribution; one model and one provisional benchmark cannot establish external validity or cross-model generalisation. Throughout, ``mechanistic'' describes the explanatory aim, not a demonstrated causal mechanism.
 
-The evaluation supports a representation-level separability claim, not a causal explanation of model failure. Any causal language will be reserved for future controlled interventions that directly manipulate the relevant evidence or representations.
+\subsection{Implementation Gate and Open Choices}
+No formal EI/EU pipeline or research result has been verified. A fixed-revision Qwen2.5-7B-Instruct engineering smoke check has run on the personal RTX 4060 Laptop GPU using NF4 weights and short synthetic 512/1024/2048-token inputs; loading, short generation, full-forward state shape/finiteness and save/reload checks passed, with peak reserved memory about 6.02~GiB. This only establishes feasibility for that narrow diagnostic configuration: it does not validate formal workloads, research accuracy, the effect of quantisation, or equivalence between cached-generation and full-forward states.
+
+Before formal sampling, freeze correctness and evidence adjudication, grouped splits, decoding, the matched baselines, recovery prompts/budgets and one consistent extraction path. The exact research checkpoint and numerical configuration, sample and split sizes, answer/EOS/layer semantics, storage plan and single-reviewer procedure remain open. These are protocol gates, not parameters to select after inspecting probe or test results; the logistic readout and recovery policy remain proposed specifications rather than an executed or supervisor-approved protocol.
 
 \section{Conclusion}
-
-This proposal studies a controlled classification problem after an initial RAG attempt is independently verified as incorrect. Its central hypothesis is that post-generation internal states may distinguish evidence-insufficient contexts from evidence-sufficient-but-incorrect cases. Establishing representation-level separability would complement work on context sufficiency, hidden-state retrieval control, Skill-RAG routing, textual failure diagnosis, and retrieval--reasoning policies. It would also test whether this classification helps select recovery actions without claiming an exhaustive taxonomy or causal account of RAG failure.
+The study proposes a controlled method for classifying independently annotated evidence conditions among known incorrect RAG attempts. Its central test is whether post-generation representations provide useful information beyond pre-answer and observable alternatives. A separate, explicitly selected recovery policy tests practical utility without consulting test outcomes. The next milestone is a frozen and feasible pilot protocol, not a claim of achieved diagnostic performance or a complete causal account of RAG failure.

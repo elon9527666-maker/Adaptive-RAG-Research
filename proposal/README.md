@@ -1,24 +1,21 @@
-# IEEE Adaptive RAG Proposal
+# Proposal v1.4 revision draft
 
-## Overleaf 使用方法
+Title: **Distinguishing Evidence Insufficiency from Evidence-Sufficient Errors in RAG Using Post-Generation LLM States**
 
-1. 在 Overleaf 新建空白项目，或选择 **New Project → Upload Project**。
-2. 上传 `ieee_adaptive_rag_proposal.zip`。
-3. 如果 Overleaf 没有自动识别入口文件，将 **Main document** 设置为 `main.tex`。
-4. 在 `main.tex` 中替换作者、院系、大学、城市和邮箱占位信息。
-5. 点击 **Recompile**。
+This is a proposal revision based on the 2026-09-09 supervisor-requirements audit. It preserves the title, RQ1/RQ2, EI/EU definitions, controlled pilot scope and EVAR recovery design. It does not report a formal experiment or supervisor approval.
 
-## 文件说明
+## Build
 
-- `main.tex`：IEEE 模板入口和作者信息。
-- `proposal_body.tex`：Proposal 正文。
-- `references.bib`：BibTeX 参考文献。
-- `IEEEtran.cls`：原模板提供的 IEEE 文档类。
+Use `main.tex` as the entry point. The source requires IEEEtran, BibTeX, TikZ, `array` and `booktabs`. It was compiled with Tectonic 0.17.0.
 
-正文结构为：Introduction、Expected Contributions、Preliminaries、Proposed Method、Related Work、Evaluation Plan、Conclusion。
+## Files
 
-当前版本引用 21 篇文献，其中包含最新核对的 Skill-RAG 和用于受控数据构造的 HotpotQA。Related Work 按研究主题组织，并对最接近工作明确说明其覆盖范围与不足。
+- `main.tex`: document entry point and author block.
+- `proposal_body.tex`: v1.4 text, comparison table, diagnostic figure and worked example.
+- `references.bib`: unchanged 21-entry bibliography from v1.3.
+- `IEEEtran.cls`: unchanged class file from v1.3.
+- `REVISION_NOTES_v1.4.md`: requirement-by-requirement change record and evidence boundaries.
+- `proposal_v1.4.pdf`: compiled six-page review copy.
+- `proposal_v1.2.pdf`, `proposal_v1.3.pdf` and their notes: retained revision history.
 
-Figure 1 使用 TikZ 绘制：灰色框表示已有组件，蓝色粗虚线框表示本文提出的内部状态失败诊断。
-
-最终科学边界：主要分析只覆盖独立标注的 EI 与 EU 两种受控条件；冲突、模糊、部分充分和标注不确定案例归入 OTHER。分类结果不被表述为因果证明。
+The PDF is generated output. The LaTeX source is authoritative for future edits.

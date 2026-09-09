@@ -1,8 +1,15 @@
 # PROGRESS
 
-Updated: 2026-09-07
+Updated: 2026-09-09
 
 以下仅记录已发生事项。CONFIRMED 表示资料有明确记录，不代表本次重新验证了论文实验。
+
+## 2026-09-09：proposal v1.4 修订、QA 与发布准备
+
+- **USER-CONFIRMED**：用户明确授权将新版本 commit 并 push 到 GitHub。
+- **CONFIRMED（文稿工作）**：依据 `docs/PROPOSAL_V1_3_SUPERVISOR_REVIEW.md` 完成 v1.4；保留标题、RQ1/RQ2、EI/EU、受控研究范围与 EVAR，新增近邻/baseline 对照表、诊断与两阶段评估图、区分真值与预测的虚构案例，并完成五项 P1 表述修订。
+- **CONFIRMED（文稿 QA）**：Tectonic 0.17.0 编译为六页；全部页面已渲染并检查，无可见裁切、重叠、断表或孤立参考文献页。21 个引用键与 bibliography 对齐；最终日志无未解析引用/交叉引用、missing character 或 overfull box。`references.bib` 与 `IEEEtran.cls` 相对本机 v1.3 字节未变。
+- **边界**：本轮没有生成正式样本、训练 probe、运行 recovery 或产生研究结论。v1.4 是 proposal 文稿修订，不表示导师批准或协议冻结。
 
 ## 已完成的文献与提案工作
 
