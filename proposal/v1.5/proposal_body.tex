@@ -1,0 +1,257 @@
+\begin{abstract}
+An incorrect retrieval-augmented generation (RAG) answer can reflect missing evidence or an error despite sufficient evidence. Distinguishing these conditions matters because additional retrieval and verification of existing evidence address different recovery opportunities. We investigate whether post-generation LLM states support this distinction among independently verified incorrect attempts. The diagnostic procedure combines paired evidence construction, independent sufficiency annotation, and layer-wise linear probes over pre-answer and post-answer representations. Matched feature comparisons and surface-cue controls examine the predictive value associated with the completed answer. A second evaluation connects the diagnostic score to recovery-action selection, comparing additional retrieval with verification and revision using the original context. Both actions are evaluated on the same failures, enabling comparison with fixed actions and an offline oracle. This design separates evidence-condition classification from recovery effectiveness and provides a controlled test of how internal representations can inform post-retrieval decisions.
+\end{abstract}
+
+\section{Introduction}
+Retrieval-augmented generation combines parametric generation with external evidence \cite{lewis2020rag}. Retrieving documents does not ensure that the context supports the answer, nor that the generator will use available support correctly. Context sufficiency and answer correctness are therefore distinct properties \cite{joren2024sufficient}. Two incorrect responses can have different evidential conditions: one lacks a necessary fact, whereas the other is produced despite a complete support chain.
+
+The distinction has practical consequences. Additional retrieval can supply absent information, while checking existing evidence can help identify a supported correction. Neither intervention is guaranteed to succeed. New documents may introduce distraction, and a verification instruction may fail to repair an answer. A useful diagnostic signal must therefore be examined both as a predictor of evidence conditions and as an input to recovery decisions.
+
+Within adaptive external-knowledge access, this study focuses on attempts already assessed as incorrect. This restriction makes it possible to compare evidence conditions while holding the observed correctness outcome constant. The research questions are:
+\begin{quote}
+\textbf{RQ1:} Among RAG attempts known to be incorrect, can post-generation internal states distinguish contexts independently labeled as evidence-insufficient from contexts labeled as evidence-sufficient?
+\end{quote}
+\begin{quote}
+\textbf{RQ2:} Can this classification improve recovery-action selection when additional retrieval and evidence-grounded reasoning or verification are both evaluated on each failure?
+\end{quote}
+
+Existing research supplies important foundations. Probing-RAG pools generated reasoning and answer states for retrieval control \cite{baek2025probing}. Knowing Before Answering classifies evidence conditions from pre-answer activations \cite{huq2026knowing}. Skill-RAG combines a correctness-trained internal-state gate with a textual failure router \cite{wei2026skillrag}. Building on these approaches, we examine a distinct evaluation target: independently annotated evidence conditions within the incorrect-answer subset. The central comparison is whether post-answer features offer predictive value beyond matched pre-answer and observable-feature alternatives.
+
+\subsection{Contributions}
+The study develops three connected elements:
+\begin{enumerate}
+\item \textbf{An evidence-conditioned diagnostic procedure} that combines independent labels, explicit attempt eligibility, and standard layer-wise probes to distinguish evidence insufficiency from sufficient-evidence errors.
+\item \textbf{A controlled representation comparison} that separates feature timing and aggregation from readout complexity, using common question groups and surface-cue controls.
+\item \textbf{A recovery evaluation design} that tests diagnostic action selection against fixed interventions and an offline oracle on the same failures.
+\end{enumerate}
+Together, these elements connect the representation-level question to a concrete decision: whether to seek supplementary evidence or verify the evidence already available.
+
+\section{Preliminaries}
+\subsection{RAG Attempts and Offline Assessment}
+Let $q$ be a question, $\mathcal{D}$ a corpus, and $C=R(q,\mathcal{D})$ a context selected by retriever $R$. A fixed generator $M$ produces answer $\hat y=M(q,C)$. Retrieval and generation are the established RAG components \cite{lewis2020rag}. In the controlled design, constructed contexts substitute for the initial retriever output, allowing evidence availability to be varied systematically.
+
+An attempt is the tuple $(q,C,\hat y)$ together with its associated internal representations $H$. Let $A(q,\hat y)\in\{0,1\}$ denote answer correctness for attempts with a resolved assessment. Correctness is assessed against the reference answer and an explicit scoring rubric. Unresolved assessments and invalid outputs are handled separately. The primary analysis includes only $A=0$ attempts. Correctness assessment and evidence annotation are offline instruments; reference answers and annotation labels are excluded from classifier inputs.
+
+\subsection{Evidence Conditions}
+Evidence sufficiency is assessed without inspecting the generated answer or internal states. Define $S(q,C)\in\{0,1,\bot\}$, where $S=1$ indicates a complete explicit support chain, $S=0$ indicates missing necessary support, and $S=\bot$ indicates unresolved sufficiency. The target label is
+\begin{equation}
+z=\begin{cases}
+\mathrm{EI},& A(q,\hat y)=0\land S(q,C)=0,\\
+\mathrm{EU},& A(q,\hat y)=0\land S(q,C)=1.
+\end{cases}
+\label{eq:labels}
+\end{equation}
+EI denotes evidence insufficiency. EU denotes an evidence-utilization condition: the answer is incorrect although the context is sufficient. Ambiguous, conflicting, formatting, extraction, and annotation-uncertain cases are recorded separately as OTHER where the eligibility rubric excludes them. The labels describe an attempt's evidence condition rather than a complete taxonomy of error causes.
+
+\section{Method}
+\subsection{From Evidence Labels to Diagnostic Scores}
+The procedure separates the source of the target label from the source of the prediction. The annotation branch establishes $z$ from $A$ and $S$. The representation branch extracts features from the fixed generator and maps them to an EI score. Labels supervise probe fitting on training data; held-out predictions depend on the extracted features and fitted readout. Figure~\ref{fig:diagnosis} makes these information paths explicit.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+ every node/.style={font=\small,align=center},
+ box/.style={draw,rounded corners,minimum height=0.9cm,text width=3.0cm,inner sep=5pt},
+ base/.style={box,draw=gray!70,fill=gray!12},
+ offline/.style={box,draw=black!65,fill=white},
+ proc/.style={box,draw=blue!65!black,dashed,thick,fill=blue!4},
+ flow/.style={-{Latex[length=2mm]},thick}
+]
+\node[base] (gen) at (0,0) {Fixed generator\\$(q,C)\mapsto\hat y,H$};
+\node[proc] (feat) at (4.1,0) {Feature extraction\\$H\mapsto x_{i,\ell}$};
+\node[proc] (probe) at (8.2,0) {Layer-wise readout\\$p_{i,\ell}=\sigma(w_\ell^Tx_{i,\ell}+b_\ell)$};
+\node[offline] (pred) at (12.3,0) {Held-out prediction\\EI score $p_i$};
+\node[offline] (ann) at (0,-1.8) {Offline assessment\\$S(q,C)$ and $A(q,\hat y)$};
+\node[offline] (gold) at (4.1,-1.8) {Eligibility and target\\$A=0$, $S\in\{0,1\}\mapsto z_i$};
+\node[proc] (loss) at (8.2,-1.8) {Training loss\\$\mathcal{L}(p_{i,\ell},z_i)$};
+\draw[flow] (gen)--(feat);
+\draw[flow] (feat)--(probe);
+\draw[flow] (probe)--(pred);
+\draw[flow] (ann)--(gold);
+\draw[flow] (gold)--(loss);
+\draw[flow] (probe)--(loss);
+\node[font=\footnotesize,align=left,text width=3.1cm] at (12.3,-1.8) {Gold targets supervise training and score evaluation; they do not enter held-out prediction.};
+\end{tikzpicture}
+\caption{Diagnostic information paths. Grey marks the established generator, white marks offline labels or outputs, and dashed blue marks the procedure under study. The sufficiency assessment uses $q,C$ without $\hat y,H$; correctness uses the reference rubric. The generator is fixed while the loss fits the readout. Each question and all its context variants remain in one data partition.}
+\label{fig:diagnosis}
+\end{figure*}
+
+\subsection{Evidence Construction and Eligibility}
+The evaluation design targets a supporting-fact multi-hop QA benchmark, with HotpotQA as the initial candidate \cite{yang2018hotpotqa}. For each question, $C^+$ retains the support needed to derive the reference answer. A paired $C^-$ removes a necessary supporting fact and substitutes a length-matched distractor while preserving document count and approximately preserving context length. This construction changes the intended evidence condition while limiting simple length cues.
+
+Supporting-fact annotations guide the construction but do not by themselves establish necessity. Evidence review checks for duplicate statements, informative titles, alternative support chains, and distractors that inadvertently restore the missing fact. A deletion is classified as insufficient only when the remaining context fails to provide the required support. Uncertain cases remain outside the primary binary task.
+
+The generator answers the two contexts separately. Each resulting answer receives its own correctness assessment: $C^+$ can produce a correct response, and $C^-$ can also produce a correct response. Both are excluded from the failure-only analysis. Eligibility therefore attaches to the generated attempt, not merely to the construction label. Keeping paired contexts within the same question group prevents related material from appearing in both training and test data.
+
+\subsection{Representations and Readout}
+The design uses a fixed, instruction-tuned decoder-only LLM in the 7--8B range. Let $h_{i,\ell,t}$ denote the representation for attempt $i$, layer index $\ell$, and token position $t$. Three feature families support complementary comparisons:
+\begin{align}
+x^{\mathrm{pre}}_{i,\ell}&=h_{i,\ell,t_{\mathrm{pre}}},\label{eq:pre}\\
+x^{\mathrm{mean}}_{i,\ell}&=\frac{1}{|T_i|}\sum_{t\in T_i}h_{i,\ell,t},\label{eq:mean}\\
+x^{\mathrm{last}}_{i,\ell}&=h_{i,\ell,t_{\mathrm{last}}}.\label{eq:last}
+\end{align}
+Here $t_{\mathrm{pre}}$ identifies a position available before answering, $T_i$ is the designated generated-answer span, and $t_{\mathrm{last}}$ is the designated final position. A consistent extraction convention determines these positions and the corresponding layer outputs across all partitions.
+
+The pre-answer feature tests how much of the distinction is accessible from the input before a response is produced. Mean pooling summarises answer-associated representations but may encode answer length and wording. The final-position feature offers a compact alternative to aggregation. Comparing these families with the same readout controls model capacity while testing where useful predictive information is accessible.
+
+For each feature family and layer, define a logistic readout
+\begin{equation}
+p_{i,\ell}=\sigma(w_\ell^\top x_{i,\ell}+b_\ell),
+\label{eq:probe}
+\end{equation}
+where $p_{i,\ell}$ is the EI score. With $z_i^{\mathrm{EI}}=1$ for EI and $0$ for EU, the regularised binary cross-entropy objective is
+\begin{equation}
+\mathcal{L}_\ell=\frac{1}{n}\sum_i\operatorname{BCE}(z_i^{\mathrm{EI}},p_{i,\ell})
++\lambda\|w_\ell\|_2^2.
+\label{eq:loss}
+\end{equation}
+Any feature standardisation is fitted on training data alone. A linear readout tests accessibility under limited classifier complexity; a small MLP serves as a sensitivity analysis. The diagnostic score is a predictive output, not a substitute for the independent evidence annotation.
+
+The selection procedure compares layers and regularisation using validation macro-F1, with the same eligible attempts and tuning budget for each feature family. A separate question-disjoint policy-validation partition supports recovery-policy selection. Test evaluation uses the selected models and policy without further tuning. Layer-wise profiles complement the selected-layer result, helping distinguish a broad signal from an isolated selection outcome.
+
+\subsection{A Worked Diagnostic Example}
+Consider the question ``Where was the author of Book A born?'' in a closed fictional setting. Table~\ref{tab:example} holds the question, reference answer, and hypothetical incorrect answer constant while changing the available support. Residence near Orin does not establish birthplace, so the two attempts have different evidence labels even though both answers are Nero.
+
+\begin{table}[t]
+\caption{Illustrative example. Reference answer: Luma; hypothetical generated answer in both contexts: Nero.}
+\label{tab:example}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.9cm}p{4.8cm}p{1.5cm}}
+\hline
+Context & Available statements & Label \\
+\hline
+$C^+$ & Mira wrote Book A. Mira was born in Luma. & $A=0,S=1$; EU \\
+$C^-$ & Mira wrote Book A. Mira lives near Orin. & $A=0,S=0$; EI \\
+\hline
+\end{tabular}
+\end{table}
+
+For either attempt, the representation branch extracts $x^{\mathrm{pre}}$, $x^{\mathrm{mean}}$, and $x^{\mathrm{last}}$. A fitted readout computes scores $p^+$ and $p^-$ from these features. At classification threshold $\kappa$, it predicts EI when $p\geq\kappa$ and EU otherwise. If $p^+\geq\kappa$, the probe misclassifies the sufficient context despite its known EU label. Conversely, $p^-<\kappa$ is an error on the insufficient context. Thus the annotation establishes the target; it does not determine the probe's prediction.
+
+The recovery stage uses the score separately. Verification can inspect the two facts in $C^+$ and identify Luma as a supported correction. In $C^-$, it can identify the missing birthplace link; supplementary retrieval may supply that link. The evaluation compares the actual outcomes of both interventions, including cases where neither corrects the answer.
+
+\subsection{Recovery-Action Selection}
+Action B is \emph{Evidence Verification and Answer Revision} (EVAR). One additional model call receives the original question, unchanged numbered context, and initial answer. It identifies the support required, cites relevant passage IDs, and retains or revises the answer using that context. No retrieved supplement, reference answer, sufficiency label, or explicit error feedback is supplied.
+
+\begin{quote}\small
+Check the proposed answer against the supplied context. Identify the evidence needed and cite supporting or contradicting passage IDs. Keep a supported answer; otherwise revise it only when the context supports an alternative. If no answer is supported, indicate insufficient evidence. Return a brief evidence check and a final answer.
+\end{quote}
+
+Action A supplements the evidence through retrieval and applies the same verification-and-revision instruction to the enlarged context. Both interventions begin independently from the same initial attempt and share the generator, output format, decoding configuration, and maximum revision budget. Counting the evidence check within that budget makes the generated work comparable; retrieval calls and additional input-context cost remain separate measurements. The contrast is the availability of supplementary evidence under a common revision procedure.
+
+Let $a_R$ and $a_V$ denote Actions A and B. The diagnostic policy is
+\begin{equation}
+\pi_\tau(p_i)=\begin{cases}a_R,&p_i\geq\tau,\\a_V,&p_i<\tau.\end{cases}
+\label{eq:policy}
+\end{equation}
+This policy tests the hypothesis that stronger evidence-insufficiency scores favour retrieval. Threshold selection uses recovery outcomes from policy-validation data, comparing candidate thresholds with always-retrieve and always-verify policies. The selection objective is recovered-answer accuracy, with generated tokens as a tie-break. A separate direct-retry comparison isolates the benefit of an additional call without EVAR instructions; it remains outside the two-action policy.
+
+\section{Related Work}
+\subsection{Shared Components and Different Targets}
+Table~\ref{tab:related} compares the closest approaches by feature source and supervision. Probing-RAG uses normalised pooled states from generated rationale and answer tokens to predict retrieval need, with training labels derived from answer correctness \cite{baek2025probing}. Knowing Before Answering uses last-prompt-token activations and layer-wise logistic regression to classify evidence conditions \cite{huq2026knowing}. Skill-RAG uses a correctness-trained hidden-state gate together with a prompt-based router operating on reasoning, answers, and evidence \cite{wei2026skillrag}.
+
+\begin{table*}[t]
+\caption{Closest methods and the research target addressed here. Methodological overlap is separated from supervision and evaluation scope.}
+\label{tab:related}
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.6cm}p{4.1cm}p{4.0cm}p{5.0cm}}
+\hline
+Approach & Features / readout & Supervision / target & Relation to this study \\
+\hline
+Probing-RAG \cite{baek2025probing} & Generated rationale/answer pooling, normalisation, layer probes & Correctness-derived labels for retrieval control & Shares post-generation probing; our target is independent $S$ within $A=0$ attempts \\
+Knowing Before Answering \cite{huq2026knowing} & Last-prompt-token activations; layer-wise logistic regression & Supplied-evidence conditions before answering & Motivates a matched pre-answer reference on the same EI/EU subset \\
+Skill-RAG \cite{wei2026skillrag} & Pooled generated states for a gate; textual skill router & Correctness-gated retrieval and failure-aware skill choice & Shares failure handling; our comparison isolates state-based evidence-condition prediction \\
+This study & Pre-answer, answer-mean and final-position features; common linear readout & Independent evidence labels among verified incorrect answers & Controlled feature comparison and paired recovery-utility evaluation \\
+\hline
+\end{tabular}
+\end{table*}
+
+The answer-mean family adopts the general pooling approach established by prior probing work. The primary comparison keeps the initial generation procedure and readout family common while varying the representation. This isolates feature timing and aggregation from differences in controller architecture or reasoning instructions, so that performance differences can be interpreted at the representation level.
+
+\subsection{Adaptive Retrieval and Failure Diagnosis}
+Adaptive-RAG selects retrieval strategies using question complexity \cite{jeong2024adaptive}; SeaKR and CtrlA use internal uncertainty or representation signals for retrieval control \cite{yao2025seakr,huanshuo2025ctrla}. Comparative work also motivates strong conventional uncertainty baselines when assessing more elaborate adaptive pipelines \cite{moskvoretskii2025adaptive}. These studies motivate internal signals for control, while the present analysis isolates the evidence condition of an already incorrect attempt.
+
+Sufficient Context distinguishes available support from answer correctness \cite{joren2024sufficient}. S2G-RAG uses sufficiency and missing-information judgements in iterative retrieval \cite{li2026s2g}, while TIRESRAG-R1 incorporates sufficiency and reflection into retrieval-augmented reasoning \cite{he2025sufficiency}. RAGChecker provides fine-grained evaluation of retrieval and generation \cite{ru2024ragchecker}; D2R-RAG diagnoses errors and selects repairs using observable signals \cite{hashemifar2026diagnosing}. Together, these approaches motivate independent evidence assessment and meaningful observable-feature comparisons.
+
+\subsection{Knowledge Boundaries and Search--Reasoning Decisions}
+Self-evaluation and knowledge-boundary studies investigate whether models can identify gaps in their own knowledge \cite{kadavath2022know,li2025knowledgeboundary}. Internal states provide features for confidence and knowledge-boundary perception \cite{ni2025internalstates}; decomposed uncertainty further motivates different retrieval and reasoning responses \cite{dey2026interpretable}. Supplied-evidence sufficiency is distinct from parametric knowledge: a model can lack a fact internally while receiving it in context, or answer correctly without explicit contextual support.
+
+Search-R1 and R-Search develop search-integrated reasoning policies \cite{jin2025searchr1,zhao2025rsearch}, and Search Wisely examines suboptimal search behaviour \cite{wu2025searchwisely}. Our recovery comparison uses the evidence-condition score to examine one local decision following an incorrect attempt, complementing broader trajectory-level policy learning.
+
+\section{Evaluation Design}
+\subsection{Matched Comparisons}
+The evaluation is organised around three questions: whether EI/EU is predictable, whether post-answer representations improve on the selected alternatives, and whether the resulting score supports better recovery decisions. Each comparison uses the same eligible attempts and question-grouped partitions. Table~\ref{tab:eval} relates the controls to their interpretive purpose.
+
+\begin{table}[t]
+\caption{Comparisons and the questions they address.}
+\label{tab:eval}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.8cm}p{4.5cm}}
+\hline
+Comparison & Interpretive purpose \\
+\hline
+Pre-answer vs. post-answer & Predictive value associated with the completed answer under matched readouts \\
+Observable features & Whether confidence, context classification, entity presence or overlap explain performance \\
+Shuffled labels / surface controls & Non-informative prediction and construction-related shortcuts \\
+Fixed A/B vs. diagnostic policy & Whether the score helps select an effective recovery action \\
+Policy vs. offline oracle & Remaining recovery headroom on the same attempts \\
+\hline
+\end{tabular}
+\end{table}
+
+Observable baselines include answer confidence, prompted sufficiency judgement, context-only classification, answer-entity presence, and lexical overlap. Their information access is stated alongside their definitions. Any feature requiring a gold answer is an offline shortcut control, not an input available to the recovery policy. Claims of incremental value are relative to the actual comparators tested; a collection of lexical controls does not exhaust the information in the visible answer text.
+
+The control design includes shuffled training labels, context-length matching, lexical-overlap matching, and answer-entity controls. If a control changes the input context, its sufficiency, generated answer, correctness, and features must be reassessed together. Reusing the original label after changing the evidence would disconnect the control from the attempt being studied.
+
+\subsection{Selection and Reporting}
+For RQ1, the evaluation uses macro-F1, balanced accuracy, and AUROC with EI as the positive class. Question-group bootstrap intervals and paired resampling of comparator scores account for dependence between contexts from the same question. The report includes class counts, condition-specific failure yields, exclusions, and layer profiles alongside the selected readout. These quantities distinguish discrimination on the retained subset from the frequency with which each condition produces errors.
+
+Generation settings are evaluated on a separate preflight set excluded from the research partitions. Comparing appropriate deterministic and sampling settings requires common prompts, evidence, numerical precision, and output limits, with multiple seeds for sampling. The checks concern valid output, termination, truncation, answer quality, and cost. Selecting decoding by downstream EI/EU separability would couple the generation process to the desired diagnostic result.
+
+Figure~\ref{fig:evaluation} separates probe selection from policy selection. Running both recovery actions on policy-validation failures supplies the outcomes needed to choose $\tau$. On test failures, the locked policy selects an action from $p_i$ without observing either recovery outcome. Executing both actions then permits offline comparison against fixed actions and the oracle.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+ node distance=0.2cm,
+ every node/.style={font=\scriptsize,align=center},
+ step/.style={draw,text width=7.0cm,minimum height=0.65cm,inner sep=4pt},
+ flow/.style={-{Latex[length=1.5mm]}}
+]
+\node[step] (train) {Training questions: fit readouts using $x,z$};
+\node[step,below=of train] (vprobe) {Probe-validation questions: select feature/layer and regularisation};
+\node[step,below=of vprobe] (vpolicy) {Policy-validation questions: run A and B independently;\\select $\tau$ and compare constant policies};
+\node[step,below=of vpolicy] (test) {Test questions: predict $p_i$ and select $\pi_\tau(p_i)$\\without recovery outcomes};
+\node[step,below=of test] (eval) {Offline test evaluation: run both actions from the same initial attempt;\\score the selected action, constants and oracle};
+\draw[flow] (train)--(vprobe);
+\draw[flow] (vprobe)--(vpolicy);
+\draw[flow] (vpolicy)--(test);
+\draw[flow] (test)--(eval);
+\end{tikzpicture}
+\caption{Selection and evaluation use question-disjoint partitions. Arrows indicate the order in which fitted choices are fixed, not movement of questions between partitions. Test outcomes enter the final assessment only.}
+\label{fig:evaluation}
+\end{figure}
+
+\subsection{Recovery Utility}
+Let $u_i(a)=A(q_i,\hat y_i^{(a)})$ denote recovered-answer correctness and $c_i(a)$ the recovery-generated token count. The offline oracle prefers a correct action and, when correctness ties, the action with lower $c_i(a)$. Either action is accepted if both criteria tie. Action-selection accuracy measures agreement with this set-valued oracle. Recovered QA accuracy and accuracy regret measure outcome quality, with
+\begin{equation}
+\mathrm{Regret}=\frac{1}{n}\sum_i\left[\max_{a\in\{a_R,a_V\}}u_i(a)-u_i(\pi_\tau(p_i))\right].
+\label{eq:regret}
+\end{equation}
+Both-failed cases contribute zero to accuracy regret and are reported separately. Abstention is recorded as an unsuccessful recovery outcome alongside its own rate. The accounting also separates retrieval count, generated tokens, input-context cost, and latency: a token tie-break alone does not capture the full cost of a retrieval call.
+
+The relationship between RQ1 and RQ2 is empirical. If both actions usually have the same success outcome, even accurate evidence-condition predictions offer little routing advantage. Conversely, different action outcomes create headroom, but a useful policy still requires scores that help identify which action to choose. Reporting these cases prevents classification performance from being mistaken for recovery benefit.
+
+\section{Discussion and Limitations}
+Controlled deletion and distractor replacement support a focused comparison of evidence conditions, but can introduce synthetic cues and do not represent the full distribution of natural retrieval failures. Matching surface properties addresses specific artifacts; transfer to natural retrieval remains a separate question. Conditioning on $A=0$ further restricts interpretation to the retained failures, whose distribution depends on the generator and the correctness rubric.
+
+Probe performance measures accessibility under a chosen representation and readout. A post-answer advantage can reflect answer wording or the representation's organisation, and does not establish that generation creates new evidence or identify the causal mechanism of failure. Likewise, an evidence-only EVAR instruction constrains the task but cannot establish that parametric knowledge played no role. These distinctions bound the conclusions supported by the evaluation.
+
+The single-reviewer setting introduces residual annotation and memory bias even when evidence and answer judgements are presented separately. Unresolved cases and exclusion counts are therefore important parts of the evidence record. A single model and benchmark also limit generalisation; any result obtained with quantised inference applies to that numerical configuration. Resource feasibility and diagnostic validity address different questions, and neither substitutes for the other.
+
+\section{Conclusion}
+We define an evidence-conditioned diagnostic procedure for incorrect RAG attempts, combining independently assessed labels with standard layer-wise probes. Its central comparison examines pre-answer, answer-mean, and final-position representations under common eligibility and selection rules. A paired recovery evaluation then tests whether the diagnostic score helps choose between supplementary retrieval and verification of existing evidence. This separation of labels, predictions, and action outcomes provides a concrete basis for assessing the role of post-generation states in adaptive external-knowledge access.

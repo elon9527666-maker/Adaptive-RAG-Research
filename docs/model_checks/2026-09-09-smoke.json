@@ -1,0 +1,294 @@
+{
+  "started_at_utc": "2026-09-08T16:34:35.216489+00:00",
+  "purpose": "Engineering-only synthetic smoke check; no EI/EU labels or formal samples",
+  "status": "passed",
+  "configuration": {
+    "purpose": "Engineering feasibility only; not the formal EI/EU protocol",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "local_dir": "models/Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28",
+    "quantization": {
+      "type": "nf4",
+      "double_quantization": true,
+      "compute_dtype": "float16"
+    },
+    "device_map": {
+      "": 0
+    },
+    "attention_implementation": "sdpa",
+    "batch_size": 1,
+    "input_token_targets": [
+      512,
+      1024,
+      2048
+    ],
+    "max_new_tokens": 32,
+    "decoding": {
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.05
+    },
+    "seed": 11,
+    "hidden_state_check": "Offline backbone forward of the exact generated sequence, use_cache=false; inspect all returned tensors and save small per-layer vectors. These token choices are smoke-test observations, not a frozen research extraction protocol.",
+    "formal_dataset": null
+  },
+  "cases": [
+    {
+      "target_input_tokens": 512,
+      "actual_input_tokens": 512,
+      "generated_token_ids": [
+        43,
+        13416,
+        151645
+      ],
+      "generated_tokens": 3,
+      "output_text": "Luma",
+      "generation_seconds": 0.7542589000076987,
+      "ended_with_eos": true,
+      "hit_generation_limit": false,
+      "generation_peak_allocated_bytes": 5797610496,
+      "generation_peak_reserved_bytes": 5905580032,
+      "hidden_state_check": {
+        "seconds_including_reduction_and_save": 0.38410780001140665,
+        "tuple_length": 29,
+        "tensor_shape": [
+          1,
+          515,
+          3584
+        ],
+        "dtype": "torch.float16",
+        "all_finite": true,
+        "index_zero_matches_embedding": true,
+        "last_index_matches_last_hidden_state": true,
+        "last_input_token": "Ċ",
+        "last_generated_token": "<|im_end|>",
+        "nonterminal_answer_tokens": 2,
+        "vector_shape": [
+          29,
+          3584
+        ],
+        "saved_vectors": "results\\raw\\model_smoke\\2026-09-09\\vectors-512.safetensors",
+        "saved_bytes": 831864,
+        "saved_sha256": "fae81cfc848a6eec003d38a0ce78b2150f9f1874bf9b183885a9dac49336fac4",
+        "tokens_sha256": "04fa60da6d6e0df6f20b6b3d324e26ce3800e1cd68273e00e8b0ba341a06f9bd",
+        "token_file": "results\\raw\\model_smoke\\2026-09-09\\tokens-512.json",
+        "round_trip_equal": true,
+        "peak_allocated_bytes": 5865057792,
+        "peak_reserved_bytes": 6041894912,
+        "caution": "Returned indices and token positions are observations, not the formal research protocol. Full-forward extraction has not been equated to cached generation states."
+      },
+      "status": "passed"
+    },
+    {
+      "target_input_tokens": 1024,
+      "actual_input_tokens": 1024,
+      "generated_token_ids": [
+        43,
+        13416,
+        151645
+      ],
+      "generated_tokens": 3,
+      "output_text": "Luma",
+      "generation_seconds": 0.6388836999976775,
+      "ended_with_eos": true,
+      "hit_generation_limit": false,
+      "generation_peak_allocated_bytes": 5879522304,
+      "generation_peak_reserved_bytes": 6062866432,
+      "hidden_state_check": {
+        "seconds_including_reduction_and_save": 0.631633500001044,
+        "tuple_length": 29,
+        "tensor_shape": [
+          1,
+          1027,
+          3584
+        ],
+        "dtype": "torch.float16",
+        "all_finite": true,
+        "index_zero_matches_embedding": true,
+        "last_index_matches_last_hidden_state": true,
+        "last_input_token": "Ċ",
+        "last_generated_token": "<|im_end|>",
+        "nonterminal_answer_tokens": 2,
+        "vector_shape": [
+          29,
+          3584
+        ],
+        "saved_vectors": "results\\raw\\model_smoke\\2026-09-09\\vectors-1024.safetensors",
+        "saved_bytes": 831864,
+        "saved_sha256": "5ad2acb9b5b6c2289fea0378b00cc1d4918770d18563a239c41b56b1f580b47b",
+        "tokens_sha256": "25df56a2bea44c420f189ed3ba93784d41d3aa04a6ee2c14c4009e4aa3255911",
+        "token_file": "results\\raw\\model_smoke\\2026-09-09\\tokens-1024.json",
+        "round_trip_equal": true,
+        "peak_allocated_bytes": 6012525056,
+        "peak_reserved_bytes": 6199181312,
+        "caution": "Returned indices and token positions are observations, not the formal research protocol. Full-forward extraction has not been equated to cached generation states."
+      },
+      "status": "passed"
+    },
+    {
+      "target_input_tokens": 2048,
+      "actual_input_tokens": 2048,
+      "generated_token_ids": [
+        43,
+        13416,
+        151645
+      ],
+      "generated_tokens": 3,
+      "output_text": "Luma",
+      "generation_seconds": 1.2017652000067756,
+      "ended_with_eos": true,
+      "hit_generation_limit": false,
+      "generation_peak_allocated_bytes": 6048449536,
+      "generation_peak_reserved_bytes": 6140461056,
+      "hidden_state_check": {
+        "seconds_including_reduction_and_save": 1.205515199995716,
+        "tuple_length": 29,
+        "tensor_shape": [
+          1,
+          2051,
+          3584
+        ],
+        "dtype": "torch.float16",
+        "all_finite": true,
+        "index_zero_matches_embedding": true,
+        "last_index_matches_last_hidden_state": true,
+        "last_input_token": "Ċ",
+        "last_generated_token": "<|im_end|>",
+        "nonterminal_answer_tokens": 2,
+        "vector_shape": [
+          29,
+          3584
+        ],
+        "saved_vectors": "results\\raw\\model_smoke\\2026-09-09\\vectors-2048.safetensors",
+        "saved_bytes": 831864,
+        "saved_sha256": "bdb70fe0e693974236d3b99d758d14e7a536138632b0743cc8c9d62dd00b0fe8",
+        "tokens_sha256": "1feec58acd36ea28b5ab1694d2ec2bffd96f94738b8efcbc79b32e10e6535099",
+        "token_file": "results\\raw\\model_smoke\\2026-09-09\\tokens-2048.json",
+        "round_trip_equal": true,
+        "peak_allocated_bytes": 6310885888,
+        "peak_reserved_bytes": 6459228160,
+        "caution": "Returned indices and token positions are observations, not the formal research protocol. Full-forward extraction has not been equated to cached generation states."
+      },
+      "status": "passed"
+    }
+  ],
+  "source_sha256": {
+    "scripts\\check_model_feasibility.py": "4a16b31218b6ca0fa236d345b77d4bfbe26d8c3d0f303496c4a9f62e0012a56a",
+    "pyproject.toml": "2b3940e6bfe0dc174daa71a71dcbf7cb75c7b04c2f877146e8ef29eea09745e5",
+    "uv.lock": "40be35ec5b0d9ca83e64a1610d0e6413c1786a44b620bf386f9df4c456d600a9",
+    "configs\\local_model_smoke.json": "49cb04bc7e16b808010cba459db36a9696d6d8a459b4290edae89d4e3bb34e2e",
+    "docs\\model_checks\\2026-09-09-download.json": "f60d35ca6efd1fce0d9b123c47dde341e4d8144c4a79da5f81c766213f68fa3c"
+  },
+  "packages": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.16.1",
+    "accelerate": "1.14.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "total_vram_bytes": 8585216000,
+  "load": {
+    "seconds": 8.80028479998873,
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "hf_device_map": null,
+    "hf_device_map_note": "Attribute not exposed by this Transformers model instance; parameter_devices was checked directly.",
+    "is_loaded_in_4bit": true,
+    "model_memory_footprint_bytes": 5443300864,
+    "peak_allocated_bytes": 5689064448,
+    "peak_reserved_bytes": 5727322112
+  },
+  "effective_generation_config": {
+    "max_length": null,
+    "max_new_tokens": 32,
+    "min_length": null,
+    "min_new_tokens": null,
+    "early_stopping": null,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_mtp": null,
+    "use_cache": true,
+    "cache_implementation": null,
+    "cache_config": null,
+    "max_cache_len": null,
+    "temperature": null,
+    "top_k": null,
+    "top_p": null,
+    "min_p": null,
+    "top_h": null,
+    "typical_p": null,
+    "epsilon_cutoff": null,
+    "eta_cutoff": null,
+    "repetition_penalty": 1.05,
+    "encoder_repetition_penalty": null,
+    "length_penalty": null,
+    "no_repeat_ngram_size": null,
+    "bad_words_ids": null,
+    "renormalize_logits": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": null,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": null,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": null,
+    "output_attentions": null,
+    "output_hidden_states": null,
+    "output_scores": null,
+    "output_logits": null,
+    "return_dict_in_generate": null,
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "encoder_no_repeat_ngram_size": null,
+    "decoder_start_token_id": null,
+    "is_assistant": null,
+    "num_assistant_tokens": null,
+    "num_assistant_tokens_schedule": null,
+    "assistant_confidence_threshold": null,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": null,
+    "target_lookbehind": null,
+    "assistant_ensemble_weight": null,
+    "speculation_type": null,
+    "compile_config": null,
+    "disable_compile": null,
+    "continuous_batching_config": null,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": null,
+    "num_beam_groups": null,
+    "constraints": null,
+    "force_words_ids": null,
+    "prefill_chunk_size": null,
+    "_from_model_config": null,
+    "transformers_version": "5.16.1"
+  },
+  "limitations": [
+    "Three synthetic supported-context checks; no EI/EU or benchmark evaluation.",
+    "Greedy used only for smoke checks; no greedy-versus-sampling suitability comparison.",
+    "No guarantee for longer answers/contexts, larger batches, or formal extraction semantics.",
+    "No training, causal interpretation, recovery evaluation or final research protocol freeze."
+  ],
+  "usage_samples": {
+    "sampled_process_rss_peak_bytes": 14260510720,
+    "sampled_whole_device_peak_mib": 6288,
+    "device_samples": 22,
+    "note": "Sampled approximately every 0.5s plus command time; whole-device usage includes other apps."
+  },
+  "finished_at_utc": "2026-09-08T16:34:57.870811+00:00"
+}

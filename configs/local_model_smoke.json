@@ -1,0 +1,16 @@
+{
+  "purpose": "Engineering feasibility only; not the formal EI/EU protocol",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "local_dir": "models/Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28",
+  "quantization": {"type": "nf4", "double_quantization": true, "compute_dtype": "float16"},
+  "device_map": {"": 0},
+  "attention_implementation": "sdpa",
+  "batch_size": 1,
+  "input_token_targets": [512, 1024, 2048],
+  "max_new_tokens": 32,
+  "decoding": {"do_sample": false, "num_beams": 1, "repetition_penalty": 1.05},
+  "seed": 11,
+  "hidden_state_check": "Offline backbone forward of the exact generated sequence, use_cache=false; inspect all returned tensors and save small per-layer vectors. These token choices are smoke-test observations, not a frozen research extraction protocol.",
+  "formal_dataset": null
+}

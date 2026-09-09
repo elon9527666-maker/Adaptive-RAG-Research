@@ -1,9 +1,9 @@
-# Pre-sample protocol — review draft v0.2
+# Pre-sample protocol — review draft v0.3
 
 Date: 2026-09-09
 Status: **PROPOSED / OPEN QUESTION — not frozen, not executable approval**
 
-本文件将现有未决项整理成可评审选项，不改变 PROJECT_CONTEXT 中的研究设计，不表示用户或导师已批准。没有生成正式样本。草案来源为 proposal v1.3、四份状态文档、docs/model_checks 中的工程证据及下列官方评分代码。v0.2 固定外部 evaluator 版本与哈希，分开 resolved correctness / unresolved status，补充盲审要求，并按已安装 Transformers 的实际输出语义修正 layer numbering。
+本文件将现有未决项整理成可评审选项，不改变 PROJECT_CONTEXT 中的研究设计，不表示用户或导师已批准。没有生成正式样本。草案来源为 proposal v1.3、四份状态文档、docs/model_checks 中的工程证据及下列官方评分代码。v0.2 固定外部 evaluator 版本与哈希，分开 resolved correctness / unresolved status，补充盲审要求，并按已安装 Transformers 的实际输出语义修正 layer numbering。v0.3 将当前审核建议统一为单人方案，并在附录 B 提出可确认的规模、复查间隔、全量审计和争议处理规则。
 
 ## 1. 已确认的起点
 
@@ -34,7 +34,7 @@ Status: **PROPOSED / OPEN QUESTION — not frozen, not executable approval**
 
 **虚构示例（规则演示，不是新结果）**：reference 为 `silver bell`，`The silver bell.` 经上述规范化后可匹配；reference 为 `Ember`，`Ember laboratory` 不会仅因包含 Ember 自动匹配，需预审 alias 或进入核查。`Paris or London` 不能因为 reference 为 Paris 就判正确。
 
-**推荐审核方案（未冻结）**：所有自动不匹配输出由两名审核者独立判断 correct / incorrect / unresolved；分歧由第三人或预先指定的 consensus procedure 裁决。若资源不足以双审全部，至少双审所有拟进入 A=0 的案例，并预先随机抽取一部分 A=1 作质量审计；抽样比例须在查看条件 yields 前固定。
+**当前推荐审核方案（未冻结）**：用户已确认只有本人可审核，采用附录 B 的单人分阶段审核候选流程。此前双审方案仅作为未来资源允许时的替代方案，不再要求当前 pilot 提供不存在的第二位审核者；不能报告 inter-rater agreement。
 
 **OPEN QUESTION**：审核人员、分歧处理、审计比例与工作量；initial abstention 是否排除主分析；结构化 parser 是否允许。须在正式生成前冻结。保留子集可能有选择偏差，不能把其错误率或 probe 表现外推到所有 attempts。
 
@@ -142,3 +142,47 @@ Status: **PROPOSED / OPEN QUESTION — not frozen, not executable approval**
 所有拟进入 A=0 的案例进行第二遍复核；A=1 的审计比例、两遍间隔、题目规模和争议处理须在运行前写定。不一致案例记录前后意见，最终仍无法确定时留为 unresolved；不将同人复查称为 inter-rater agreement。自动匹配不一致的答案可经语义审核判 A=1，避免仅因缺少预审 alias 而排除正确表述。
 
 下一项需审核的是上述单人流程及第 2–4 节技术建议，随后才能填写实际 preflight 题单与数值设置。不因 Git 提交自动冻结。
+
+## Appendix B — single-reviewer first-round plan v0.1
+
+Date: 2026-09-09
+Status: **PROPOSED / NOT RUN**。下列数字是为个人电脑、单人审核提出的工作量选择，不是文献标准、统计功效计算或已批准实验参数。该轮服务于正式独立 preflight 的审核准备，不是 RQ1 probe 训练/测试集，也不证明任何研究假设。
+
+### B1. 规模与顺序
+
+| 项目 | 本轮建议值 | 解释 |
+|---|---|---|
+| 原始问题数 | 10 题，运行前固定 ID/hash | 每题构造一对 C+/C−，共 20 条待审核上下文；不保证最终得到 20 个有效 EI/EU 样本 |
+| 题目复用 | 全部保留为 preflight 专用题 | 不进入正式 probe 或 policy 的任何 split；后续正式样本量另定 |
+| 初始计时 | 先审核题单中的前 2 题 / 4 条上下文 | 只记录实际人工耗时与歧义，不运行模型；计时题属于上述 10 题，不额外挑容易题 |
+| S 复查比例 | 20 条全部复查 | 小规模时不抽样；第二遍不展示第一遍结论或 counterpart |
+| 复查间隔 | 同条记录两遍间隔至少 24 小时 | 实用的减轻记忆提示措施，不保证独立性或完全盲法；实际间隔必须记录 |
+| A 审核范围 | 自动不匹配全部人工判定，自动匹配也全部审计；两遍覆盖 100% | 不只复查错误答案，避免 A=1 规则错误被遗漏；同题确实相同的有效答案可共享裁决，保留每条轨迹映射 |
+| 补题规则 | 本轮不因缺少某类失败补题或换题 | 记录 unknown、构造不合格和后续 failure yields；若需要新题单，先发布新版本而非覆盖旧结果 |
+
+10 题的人工工作量尚未测得，不承诺几小时完成。不同 decoding 的回答数量取决于随后冻结的重复数；例如沿用工程检查的 2 次 greedy + 3 个 sampling seeds，会有 10×2×5=100 条输出，但只有 10 个独立问题。此算式是工作量说明，不批准那组正式 decoding 数值。
+
+### B2. 两种分开显示的审核表
+
+**S 表，生成前完成**：只显示随机 review_id、q、待审 C、参考答案/参考出处和支持链核查项。隐藏目标 C+/C−、配对关系、模型回答、解码设置和未来 split。记录 S∈{0,1,unknown}、支持句位置或缺失理由、替代路径检查、开始/结束时间。用户可能记得自己构造的材料，须在报告中披露。
+
+**A 表，S 版本冻结且模型运行后使用**：只显示随机 review_id、q、完整 raw answer、gold/预审 aliases 和固定参考出处。隐藏 C、S、构造目标、decoding、H、probe 和 recovery 结果。先由预定 parser 判定输出是否有效，再记录 A∈{0,1} 或 unresolved 的理由；不得为了扩大 EI/EU 数量更改 parser 或 aliases。
+
+候选共用记录字段：`review_id`、`round`、`started_at`、`ended_at`、`decision`、`reason`、`source_locator`、`protocol_version`。单独维护内部映射和首轮答案，不在第二遍界面展示；这只是表单规格，尚未创建真实数据表。
+
+### B3. 同人前后判断不一致时
+
+1. 第二遍完成前不看第一遍。保存两次原始判断，不能覆盖。
+2. 同一事实查证有明确依据时，新增 correction 记录并附定位来源；按统一规则对所有受影响案例处理，不能只修有利条件。
+3. 如果发现的是规则漏洞，而不是单条事实错误，暂停该批发布、版本化修改规则，并一致重审受影响记录。不得在看过分组 yields 后临时改规则。
+4. 最终仍无法确定：S 记 unknown；A 记 unresolved。保留记录、排除主要 EI/EU 分析，不强迫二选一。
+5. 可报告“单人两轮原始一致数/总复查数”及修正理由；不称其为独立标注一致性，也不把高一致率当成标签正确性的证明。
+
+### B4. 完成门槛与当前仍缺的输入
+
+- 两遍 S 审核均有来源/理由和时间，分歧均解决或明确 unknown；发布不可静默覆盖的 S manifest。
+- 先确认 A/parser/aliases/弃答规则，再生成任何正式 preflight 输出；A 的规则在生成前冻结，实际人工裁决 log 只能在生成后完成，二者不要混淆。
+- A 两遍审核完成后，才向研究者汇总按 S/decoding 的计数；不能边看分类数量边决定同题答案正确性。
+- 无最低 EI/EU 产量门槛；该轮没有足够错误时如实报告。规则完整、运行可用与研究信号显著是三件不同的事。
+- **USER-CONFIRMED（2026-09-09）**：用户每天可投入约 30–60 分钟人工审核。**需要用户决定的本轮工作量项**：是否采用 10 题、至少 24 小时间隔、S/A 全量复查，以及歧义保留 unknown/unresolved 的单人方案；确认问题已提出，回复前不记为已批准。
+- **后续可继续准备但本轮未冻结的技术项**：HotpotQA release/config 与 ID 清单、构造细则和来源哈希；正式 prompt/parser/弃答；模型与提取路径；解码预算、重复数和事前选择标准。批准本附录只确定审核流程，不自动批准这些技术项或整个正式实验。

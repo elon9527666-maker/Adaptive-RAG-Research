@@ -1,0 +1,169 @@
+{
+  "started_at_utc": "2026-09-08T16:33:14.940384+00:00",
+  "purpose": "Engineering-only synthetic smoke check; no EI/EU labels or formal samples",
+  "status": "failed",
+  "configuration": {
+    "purpose": "Engineering feasibility only; not the formal EI/EU protocol",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "local_dir": "models/Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28",
+    "quantization": {
+      "type": "nf4",
+      "double_quantization": true,
+      "compute_dtype": "float16"
+    },
+    "device_map": {
+      "": 0
+    },
+    "attention_implementation": "sdpa",
+    "batch_size": 1,
+    "input_token_targets": [
+      512,
+      1024,
+      2048
+    ],
+    "max_new_tokens": 32,
+    "decoding": {
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.05
+    },
+    "seed": 11,
+    "hidden_state_check": "Offline backbone forward of the exact generated sequence, use_cache=false; inspect all returned tensors and save small per-layer vectors. These token choices are smoke-test observations, not a frozen research extraction protocol.",
+    "formal_dataset": null
+  },
+  "cases": [
+    {
+      "target_input_tokens": 512,
+      "actual_input_tokens": 512,
+      "generated_token_ids": [
+        43,
+        13416,
+        151645
+      ],
+      "generated_tokens": 3,
+      "output_text": "Luma",
+      "generation_seconds": 1.206241299994872,
+      "ended_with_eos": true,
+      "hit_generation_limit": false,
+      "generation_peak_allocated_bytes": 5797610496,
+      "generation_peak_reserved_bytes": 5905580032
+    }
+  ],
+  "source_sha256": {
+    "scripts\\check_model_feasibility.py": "c2dcbcd0ce98a39e7df76a793bfb66201bc4623a3450633f62454a7539bc1c53",
+    "pyproject.toml": "2b3940e6bfe0dc174daa71a71dcbf7cb75c7b04c2f877146e8ef29eea09745e5",
+    "uv.lock": "40be35ec5b0d9ca83e64a1610d0e6413c1786a44b620bf386f9df4c456d600a9",
+    "configs\\local_model_smoke.json": "49cb04bc7e16b808010cba459db36a9696d6d8a459b4290edae89d4e3bb34e2e",
+    "docs\\model_checks\\2026-09-09-download.json": "f60d35ca6efd1fce0d9b123c47dde341e4d8144c4a79da5f81c766213f68fa3c"
+  },
+  "packages": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.16.1",
+    "accelerate": "1.14.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "total_vram_bytes": 8585216000,
+  "load": {
+    "seconds": 9.337750000006054,
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "hf_device_map": null,
+    "hf_device_map_note": "Attribute not exposed by this Transformers model instance; parameter_devices was checked directly.",
+    "is_loaded_in_4bit": true,
+    "model_memory_footprint_bytes": 5443300864,
+    "peak_allocated_bytes": 5689064448,
+    "peak_reserved_bytes": 5727322112
+  },
+  "effective_generation_config": {
+    "max_length": null,
+    "max_new_tokens": 32,
+    "min_length": null,
+    "min_new_tokens": null,
+    "early_stopping": null,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_mtp": null,
+    "use_cache": true,
+    "cache_implementation": null,
+    "cache_config": null,
+    "max_cache_len": null,
+    "temperature": null,
+    "top_k": null,
+    "top_p": null,
+    "min_p": null,
+    "top_h": null,
+    "typical_p": null,
+    "epsilon_cutoff": null,
+    "eta_cutoff": null,
+    "repetition_penalty": 1.05,
+    "encoder_repetition_penalty": null,
+    "length_penalty": null,
+    "no_repeat_ngram_size": null,
+    "bad_words_ids": null,
+    "renormalize_logits": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": null,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": null,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": null,
+    "output_attentions": null,
+    "output_hidden_states": null,
+    "output_scores": null,
+    "output_logits": null,
+    "return_dict_in_generate": null,
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "encoder_no_repeat_ngram_size": null,
+    "decoder_start_token_id": null,
+    "is_assistant": null,
+    "num_assistant_tokens": null,
+    "num_assistant_tokens_schedule": null,
+    "assistant_confidence_threshold": null,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": null,
+    "target_lookbehind": null,
+    "assistant_ensemble_weight": null,
+    "speculation_type": null,
+    "compile_config": null,
+    "disable_compile": null,
+    "continuous_batching_config": null,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": null,
+    "num_beam_groups": null,
+    "constraints": null,
+    "force_words_ids": null,
+    "prefill_chunk_size": null,
+    "_from_model_config": null,
+    "transformers_version": "5.16.1"
+  },
+  "failed_stage": "hidden_states_512",
+  "error": "ValueError: 'results\\\\raw\\\\model_smoke\\\\2026-09-09\\\\vectors-512.safetensors' is not in the subpath of 'C:\\\\Users\\\\35526\\\\Documents\\\\Adaptive-RAG-Research'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\35526\\Documents\\Adaptive-RAG-Research\\scripts\\check_model_feasibility.py\", line 243, in main\n    \"saved_vectors\":str(vector_path.relative_to(root)),\"saved_bytes\":vector_path.stat().st_size,\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\35526\\Documents\\Adaptive-RAG-Research\\.python\\cpython-3.12-windows-x86_64-none\\Lib\\pathlib.py\", line 682, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: 'results\\\\raw\\\\model_smoke\\\\2026-09-09\\\\vectors-512.safetensors' is not in the subpath of 'C:\\\\Users\\\\35526\\\\Documents\\\\Adaptive-RAG-Research'\n",
+  "usage_samples": {
+    "sampled_process_rss_peak_bytes": 14628114432,
+    "sampled_whole_device_peak_mib": 5890,
+    "device_samples": 17,
+    "note": "Sampled approximately every 0.5s plus command time; whole-device usage includes other apps."
+  },
+  "finished_at_utc": "2026-09-08T16:33:34.665537+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "version": "v1.6pro",
+  "date": "2026-09-10",
+  "checks": {
+    "braces_balanced": true,
+    "environments_balanced": true,
+    "inline_math_delimiters_paired": true,
+    "labels_unique": true,
+    "references_resolve": true,
+    "citations_resolve": true,
+    "bibliography_keys_unique": true,
+    "bibliography_has_13_cited_entries": true,
+    "two_figures": true,
+    "two_tables": true,
+    "tikz_libraries_declared": true,
+    "input_exists": true,
+    "class_unchanged": true,
+    "title_unchanged": true,
+    "author_unchanged": true,
+    "research_questions_unchanged": true,
+    "no_pdf_in_version": true,
+    "no_management_boilerplate_in_body": true,
+    "no_results_section": true,
+    "no_absolute_paths_in_paper": true,
+    "current_files_complete": true,
+    "old_body_hash_preserved": true
+  },
+  "passed_count": 22,
+  "approx_prose_words_excluding_figures_tables_equations_bibliography": 2821,
+  "compiled": false,
+  "pdf_generated": false,
+  "visual_qa_performed": false,
+  "experiments_run": false,
+  "limitations": [
+    "Static checks do not validate TeX compilation or rendered layout.",
+    "Scientific design remains proposed; no experimental result is implied."
+  ],
+  "sha256": {
+    "IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    "main.tex": "01660cae8ade5f5bc001af1c115724b14f1baf81e7a7932402de43637e0beefb",
+    "OPEN_ITEMS_v1.6pro.md": "8abb09680adfb7058ccf33a0c91454e0908b8c726238a287b6bf9dd8aeb5aac6",
+    "proposal_body.tex": "651b75c1921a84fccd631947181a274d385ea305679c1d827400a14ee7640183",
+    "README.md": "bf8ad8bdb7f806a8d1abe01e4f98f4940d9be98d002cb1e480a310bd7323561e",
+    "references.bib": "11dbcb713cb1a0062254e32c8c46f129e2b1011e57b357be68eb35d9c5b7031b",
+    "REVISION_NOTES_v1.6pro.md": "a3f836d8a5c13d7407edbd80219374bf85fed195d00e0efe9a5ca4c9a055632b",
+    "SOURCE_AUDIT_v1.6pro.md": "28fdeffe2d312dc23a8ec6600878eb947bebe03bc71de63b0b003257237cc785"
+  }
+}

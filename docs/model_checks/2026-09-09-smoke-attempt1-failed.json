@@ -1,0 +1,62 @@
+{
+  "started_at_utc": "2026-09-08T16:31:35.041153+00:00",
+  "purpose": "Engineering-only synthetic smoke check; no EI/EU labels or formal samples",
+  "status": "failed",
+  "configuration": {
+    "purpose": "Engineering feasibility only; not the formal EI/EU protocol",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "local_dir": "models/Qwen2.5-7B-Instruct/a09a35458c702b33eeacc393d103063234e8bc28",
+    "quantization": {
+      "type": "nf4",
+      "double_quantization": true,
+      "compute_dtype": "float16"
+    },
+    "device_map": {
+      "": 0
+    },
+    "attention_implementation": "sdpa",
+    "batch_size": 1,
+    "input_token_targets": [
+      512,
+      1024,
+      2048
+    ],
+    "max_new_tokens": 32,
+    "decoding": {
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.05
+    },
+    "seed": 11,
+    "hidden_state_check": "Offline backbone forward of the exact generated sequence, use_cache=false; inspect all returned tensors and save small per-layer vectors. These token choices are smoke-test observations, not a frozen research extraction protocol.",
+    "formal_dataset": null
+  },
+  "cases": [],
+  "source_sha256": {
+    "scripts\\check_model_feasibility.py": "aa59aece62dabf7d39ae592e283b07a51eec0a5ce09b6e6c2359a6ae070afa6a",
+    "pyproject.toml": "2b3940e6bfe0dc174daa71a71dcbf7cb75c7b04c2f877146e8ef29eea09745e5",
+    "uv.lock": "40be35ec5b0d9ca83e64a1610d0e6413c1786a44b620bf386f9df4c456d600a9",
+    "configs\\local_model_smoke.json": "49cb04bc7e16b808010cba459db36a9696d6d8a459b4290edae89d4e3bb34e2e",
+    "docs\\model_checks\\2026-09-09-download.json": "f60d35ca6efd1fce0d9b123c47dde341e4d8144c4a79da5f81c766213f68fa3c"
+  },
+  "packages": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.16.1",
+    "accelerate": "1.14.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "total_vram_bytes": 8585216000,
+  "failed_stage": "load_model",
+  "error": "AttributeError: 'Qwen2ForCausalLM' object has no attribute 'hf_device_map'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\35526\\Documents\\Adaptive-RAG-Research\\scripts\\check_model_feasibility.py\", line 160, in main\n    \"hf_device_map\": {k:str(v) for k,v in model.hf_device_map.items()},\n                                          ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\35526\\Documents\\Adaptive-RAG-Research\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1972, in __getattr__\n    raise AttributeError(\nAttributeError: 'Qwen2ForCausalLM' object has no attribute 'hf_device_map'\n",
+  "usage_samples": {
+    "sampled_process_rss_peak_bytes": 15697276928,
+    "sampled_whole_device_peak_mib": 5574,
+    "device_samples": 24,
+    "note": "Sampled approximately every 0.5s plus command time; whole-device usage includes other apps."
+  },
+  "finished_at_utc": "2026-09-08T16:32:01.124198+00:00"
+}

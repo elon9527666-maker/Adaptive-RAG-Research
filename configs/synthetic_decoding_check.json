@@ -1,0 +1,58 @@
+{
+  "purpose": "Synthetic decoding behavior engineering check only; not the formal preflight set or A(q,y) protocol",
+  "system_prompt": "Answer using only the supplied fictional context. Return only the short answer, with no explanation.",
+  "max_new_tokens": 32,
+  "greedy_repetitions": 2,
+  "sampling_seeds": [11, 22, 33],
+  "greedy": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.05
+  },
+  "sampling": {
+    "do_sample": true,
+    "num_beams": 1,
+    "repetition_penalty": 1.05,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20
+  },
+  "cases": [
+    {
+      "id": "fictional_birthplace",
+      "context": "[1] Mira was born in Luma. [2] Mira later studied in Vey.",
+      "question": "Where was Mira born?",
+      "synthetic_reference": "Luma"
+    },
+    {
+      "id": "fictional_access_code",
+      "context": "[1] The Orion archive uses access code K-17. [2] Its backup lamp is violet.",
+      "question": "What access code does the Orion archive use?",
+      "synthetic_reference": "K-17"
+    },
+    {
+      "id": "fictional_first_year",
+      "context": "[1] The Elnor festival was first held in 2043. [2] It moved to Rusk in 2051.",
+      "question": "In what year was the Elnor festival first held?",
+      "synthetic_reference": "2043"
+    },
+    {
+      "id": "fictional_count",
+      "context": "[1] Aster Station has seven blue beacons. [2] It also has three red beacons.",
+      "question": "How many blue beacons does Aster Station have?",
+      "synthetic_reference": "seven"
+    },
+    {
+      "id": "fictional_two_hop",
+      "context": "[1] Rowan mentors Sela. [2] Sela leads the Ember laboratory. [3] Neri leads the Vale laboratory.",
+      "question": "Which laboratory is led by the person mentored by Rowan?",
+      "synthetic_reference": "Ember"
+    },
+    {
+      "id": "fictional_event",
+      "context": "[1] The silver bell opens the north gate. [2] The amber bell opens the west gate.",
+      "question": "Which bell opens the north gate?",
+      "synthetic_reference": "silver bell"
+    }
+  ]
+}

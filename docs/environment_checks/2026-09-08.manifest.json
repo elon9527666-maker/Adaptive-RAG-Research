@@ -1,0 +1,19 @@
+{
+  "purpose": "Source/configuration provenance for infrastructure verification only",
+  "checked_at_utc": "2026-09-08T11:10:32.182991+00:00",
+  "sha256": {
+    ".python-version": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
+    "pyproject.toml": "2b3940e6bfe0dc174daa71a71dcbf7cb75c7b04c2f877146e8ef29eea09745e5",
+    "uv.lock": "40be35ec5b0d9ca83e64a1610d0e6413c1786a44b620bf386f9df4c456d600a9",
+    "scripts/setup_environment.ps1": "98aa9703d6576151defde123ac847990026415cd3da184e63e0eeb472f8ed068",
+    "scripts/check_environment.py": "eeb803c36cf885e7a22fb97dca893dd53f656e0f37d3821c66a5bbebcbcc50e4",
+    "docs/environment_checks/2026-09-08.json": "214648de60c04dce95fa7d47ff2de32050fe93485141b303edd7021165372490"
+  },
+  "uv_bootstrap": {
+    "version": "0.12.10",
+    "url": "https://files.pythonhosted.org/packages/a6/88/e980985d93283c546374b6b9dfa486a28091c4c056226711e31bb0f722d1/uv-0.12.10-py3-none-win_amd64.whl",
+    "filename": "uv-0.12.10-py3-none-win_amd64.whl",
+    "sha256": "2ad71395c31b5db20c56327f62ee0299f75833308d4413284aba87324d092afa",
+    "source": "https://pypi.org/pypi/uv/0.12.10/json"
+  }
+}

@@ -7,6 +7,10 @@ __pycache__/
 venv/
 env/
 
+# Project-local interpreter and bootstrap tools (recreated from environment docs)
+/.python/
+/.tools/
+
 # Downloaded datasets and model artifacts (keep configs in experiments/)
 /data/raw/
 /data/downloads/

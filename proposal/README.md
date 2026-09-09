@@ -1,21 +1,15 @@
-# Proposal v1.4 revision draft
+# Research manuscript — current version v1.6pro
 
-Title: **Distinguishing Evidence Insufficiency from Evidence-Sufficient Errors in RAG Using Post-Generation LLM States**
+Updated: 2026-09-10
 
-This is a proposal revision based on the 2026-09-09 supervisor-requirements audit. It preserves the title, RQ1/RQ2, EI/EU definitions, controlled pilot scope and EVAR recovery design. It does not report a formal experiment or supervisor approval.
+- Current source entry: `v1.6pro/main.tex`.
+- Reviewed user-supplied discussion PDF: `v1.6pro/manuscript_v1.6pro.pdf` (six pages).
+- Previous user-supplied PDF: `v1.5/manuscript_v1.5.pdf` (six pages).
+- Review findings and version provenance: `../docs/PDF_REVIEW_v1.6pro.md`.
+- Current revision mapping, literature audit and operational open items: `v1.6pro/REVISION_NOTES_v1.6pro.md`, `SOURCE_AUDIT_v1.6pro.md`, `OPEN_ITEMS_v1.6pro.md`.
 
-## Build
+The GitHub root main.tex/proposal_body.tex and proposal_v1.4.pdf preserve the version published in e18f859; choose the explicit version directory for current work. The original local working directory still has its uncommitted v1.3 root source, preserved during publication. Older PDFs must not be mistaken for v1.6pro.
 
-Use `main.tex` as the entry point. The source requires IEEEtran, BibTeX, TikZ, `array` and `booktabs`. It was compiled with Tectonic 0.17.0.
+Both supplied PDFs were copied unchanged and visually reviewed. The Figure 2 training-scope clarification, last-page column balance and Table I wrapping remain documented follow-ups. Original source-only validation files are historical snapshots; this PDF review does not certify a reproduced build or a final submission layout.
 
-## Files
-
-- `main.tex`: document entry point and author block.
-- `proposal_body.tex`: v1.4 text, comparison table, diagnostic figure and worked example.
-- `references.bib`: unchanged 21-entry bibliography from v1.3.
-- `IEEEtran.cls`: unchanged class file from v1.3.
-- `REVISION_NOTES_v1.4.md`: requirement-by-requirement change record and evidence boundaries.
-- `proposal_v1.4.pdf`: compiled six-page review copy.
-- `proposal_v1.2.pdf`, `proposal_v1.3.pdf` and their notes: retained revision history.
-
-The PDF is generated output. The LaTeX source is authoritative for future edits.
+Experimental work remains paused. Manuscript publication does not freeze annotation, model, decoding, extraction or recovery settings.

@@ -1,12 +1,14 @@
 # NEXT_STEPS
 
-Updated: 2026-09-09
+Updated: 2026-09-10
 
-以下均为未来任务，尚未执行。proposal v1.4 已形成并完成文稿 QA，但不表示导师批准或实验协议冻结。
+最高优先级：以已复查的 v1.6pro 讨论稿继续内容审阅；实验保持暂停。
 
-1. **提交导师并记录新反馈**：以 v1.4 PDF 和修订说明为审阅材料；将导师反馈与“已批准”严格区分。
-2. **用户恢复实验工作后再冻结数据/审核协议**：确认 HotpotQA 版本、A/aliases、S/OTHER、单人分阶段审核、样本规模及按题分组 split；正式样本生成前必须完成。
-3. **冻结生成与状态协议**：确认研究 checkpoint、数值配置、decoding preflight、token/EOS/layer/mask/storage，以及 cached-generation 或 full-forward 的单一路径。
-4. **冻结比较和恢复协议后再实现**：明确 matched text-only baseline、confidence/prompt baselines、recovery query/assembly/prompts/budgets、oracle/regret 与解析规则；不得根据 test 结果选择设置。
+1. **确认研究论证与构造方案**：审阅 Introduction、两项 contribution、整段来源保真替换、完整支持链审核及近邻区别。文稿上传不是协议批准。
+2. **下一稿修正已记录问题**：Figure 2 补清 correctness control 可用正确训练样本；调整末页栏平衡及 Table I 标签折行。修改后同步源码/PDF并复查，见 PDF_REVIEW_v1.6pro.md。
+3. **继续本地工程前协调版本**：GitHub 发布基于 e18f859 的独立副本；原工作目录仍保留 bfc9546 上的未提交工作。先比较两个历史和工作文件，保留修改再整合，不从旧根目录覆盖 v1.6pro。
+4. **用户恢复实验后冻结必要协议**：读取 OPEN_ITEMS_v1.6pro.md 和 PRE_SAMPLE_PROTOCOL_DRAFT.md，逐项决定 A/S、token/layer/state、模型/解码、样本与 recovery，记录于 DECISIONS 后再实施；不重复下载模型。
 
-当前实施 blocker：上述协议仍未冻结。文稿已更新不等于正式实验获准；截至本记录没有正式 EI/EU 研究结果。
+Blocker / OPEN QUESTION：实验协议未冻结，10 题/24 小时方案未获批准；没有正式 EI/EU 结果。用户 PDF 已查看，不再以“没有 PDF”作为阻塞项；版本仍是讨论稿。
+
+USER-CONFIRMED：仅用户审核，每天约 30–60 分钟；Final Presentation 2026-09-22；short paper 约 3,000–4,000 words，paper 截止日期待确认。

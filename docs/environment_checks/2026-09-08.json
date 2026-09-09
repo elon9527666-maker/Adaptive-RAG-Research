@@ -1,0 +1,69 @@
+{
+  "checked_at_utc": "2026-09-08T11:10:32.182991+00:00",
+  "purpose": "Infrastructure only: CUDA and a synthetic 4-bit linear operation",
+  "research_model_loaded": false,
+  "dataset_loaded": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "executable": "C:\\Users\\35526\\Documents\\Adaptive-RAG-Research\\.venv\\Scripts\\python.exe",
+  "base_prefix": "C:\\Users\\35526\\Documents\\Adaptive-RAG-Research\\.python\\cpython-3.12-windows-x86_64-none",
+  "packages": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.16.1",
+    "accelerate": "1.14.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.30.0"
+  },
+  "status": "passed",
+  "torch_cuda_build": "13.0",
+  "cuda_available": true,
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "total_memory_bytes": 8585216000,
+    "compute_capability": [
+      8,
+      9
+    ],
+    "bf16_supported": true
+  },
+  "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 592.00, 8188 MiB",
+  "fp16_matmul": {
+    "passed": true,
+    "max_absolute_error": 0.0
+  },
+  "nf4_linear": {
+    "passed": true,
+    "quant_type": "nf4",
+    "double_quantization": true,
+    "compute_dtype": "float16",
+    "weight_storage_dtype": "torch.uint8",
+    "output_shape": [
+      4,
+      64
+    ],
+    "relative_l2_error": 0.02472515217959881,
+    "smoke_check_tolerance": 0.25,
+    "note": "Small synthetic tensor only; not a model-accuracy or research acceptance threshold."
+  },
+  "transformers_quantization_config": {
+    "quant_method": "bitsandbytes",
+    "_load_in_8bit": false,
+    "_load_in_4bit": true,
+    "llm_int8_threshold": 6.0,
+    "llm_int8_skip_modules": null,
+    "llm_int8_enable_fp32_cpu_offload": false,
+    "llm_int8_has_fp16_weight": false,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float16",
+    "bnb_4bit_quant_storage": "uint8",
+    "load_in_4bit": true,
+    "load_in_8bit": false
+  },
+  "peak_allocated_bytes_this_check": 8536576,
+  "limitations": [
+    "No pretrained model, tokenizer, dataset, hidden states, or decoding protocol tested.",
+    "Does not establish that a 7-8B model fits in 8 GB or validate research results."
+  ]
+}

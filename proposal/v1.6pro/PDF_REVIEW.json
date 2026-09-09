@@ -1,0 +1,56 @@
+{
+  "date": "2026-09-10",
+  "status": "reviewed_discussion_draft_with_followups",
+  "pdfs": [
+    {
+      "version": "v1.5",
+      "pdf_sha256": "40aa8ba46a977d2dbac44db883cf0aba1f9ffced8188ae0be6acc6a7e1422dce",
+      "body_sha256": "175cc9429582657f7326f115a1402d1425b75b1408ff429c19a4451741c78463",
+      "tests": {
+        "The study develops three connected elements": true,
+        "A paired": true,
+        "length-matched distractor": true,
+        "Mira lives near Orin": true,
+        "Shared Components and Different Targets": true,
+        "no_unresolved_citation_marker": true,
+        "two_figures": true,
+        "last_reference_present": true,
+        "six_pages": true
+      },
+      "provenance_limit": "Content landmarks and visual review match the source version; no original build log or exact source archive accompanied the uploaded PDF."
+    },
+    {
+      "version": "v1.6pro",
+      "pdf_sha256": "c731c9764c539d49950c13a5882f7593270ce760caf33c288d206a72a4b7306a",
+      "body_sha256": "651b75c1921a84fccd631947181a274d385ea305679c1d827400a14ee7640183",
+      "tests": {
+        "We propose two connected objects": true,
+        "correctness-trained probe uses both correct and incorrect attempts": true,
+        "source-faithful passage": true,
+        "Whole-passage replacement may change several facts": true,
+        "Book A was discussed at a festival attended by Mira": true,
+        "RQ1: diagnostic predictive value": true,
+        "RQ2: recovery decision value": true,
+        "SURE-RAG": true,
+        "Lat-Defuse": true,
+        "no_unresolved_citation_marker": true,
+        "two_figures": true,
+        "last_reference_present": true,
+        "six_pages": true
+      },
+      "provenance_limit": "Content landmarks and visual review match the source version; no original build log or exact source archive accompanied the uploaded PDF."
+    }
+  ],
+  "visual_review": {
+    "pages_inspected": 12,
+    "cropping_or_text_occlusion_observed": false,
+    "issues": [
+      "v1.6pro Figure 2 should explicitly distinguish failure-only S-probe training from correctness-control training that also uses correct attempts.",
+      "v1.6pro final page has an empty right column; balance columns before a final submission.",
+      "Table I assessment cells wrap awkwardly but remain readable."
+    ]
+  },
+  "pdfs_edited": false,
+  "pdfs_recompiled": false,
+  "experiments_run": false
+}

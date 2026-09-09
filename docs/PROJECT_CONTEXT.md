@@ -1,23 +1,23 @@
 # PROJECT_CONTEXT
 
-Updated: 2026-09-09
+Updated: 2026-09-10
 
 ## 1. 状态与证据约定
 
 - **CONFIRMED**：在指定资料或本次仓库初始化中可直接核实。对于研究设计，表示“提案明确写了该设计”，不表示已实施、已得到结果或已获导师批准。
-- **USER-CONFIRMED**：用户于 2026-09-07 明确提供或确认；不冒充原始仓库资料的独立证据。
+- **USER-CONFIRMED**：用户在所标注日期明确提供或确认；不冒充原始仓库资料的独立证据。
 - **WORKING HYPOTHESIS**：拟检验的解释、预期收益或研究定位，不能当作结论。
 - **OPEN QUESTION**：尚未解决、资料冲突或需要确认的信息。
 - 本仓库的项目状态以本文件、PROGRESS.md、NEXT_STEPS.md 为 canonical source of truth；重要决策记录于 DECISIONS.md。事实更新须附来源，实验结论须关联代码版本、配置和结果证据。
 
 ## 2. 来源及适用范围
 
-- **A（历史来源）**：原始提案目录 `C:\Users\35526\Documents\Codex\2026-09-04\cho\outputs\ieee_adaptive_rag_proposal`。2026-09-06 曾将正文、入口和参考文献复制到本仓库；当前文件已由后续修订替代。
-- **C（当前修订稿）**：`proposal/main.tex` 与 `proposal/proposal_body.tex` 当前为 v1.4。v1.2--v1.4 变更见对应 `REVISION_NOTES`；v1.3 的逐项审阅要求见 `docs/PROPOSAL_V1_3_SUPERVISOR_REVIEW.md`。历史 PDF 与当前 v1.4 PDF 均保留在 `proposal/`。
+- **A**：原始提案目录 `C:\Users\35526\Documents\Codex\2026-09-04\cho\outputs\ieee_adaptive_rag_proposal`。2026-09-06 正文、入口和参考文献曾原样复制为本仓库 `proposal/proposal_body.tex`、`proposal/main.tex`、`proposal/references.bib`，并保留 README 和 IEEEtran.cls。
+- **C（当前修订稿）**：2026-09-10 的 `proposal/v1.6pro/main.tex` 与 `proposal/v1.6pro/proposal_body.tex`；R1–R5 修订说明、来源审计和开放项在同目录。以本地 v1.5 为起点；v1.5、根目录 v1.3、原始 bibliography 和已有 PDF 保留。此前本地未找到 v1.4；本轮已在远端提交 e18f859 核实该版本，GitHub 根目录保留 v1.4，原本地根目录 v1.3 未提交内容继续保留。v1.6pro 的 bibliography 精简为 13 个实际引用条目，包含 5 项新增文献。
 - **B**：Obsidian 目录 `C:\Users\35526\Documents\Obsidian Vault\paper-reading\proposal`。本次只读，未整体导入。
 - **CONFIRMED**：A 包含具体研究提案；B 同时保留早期方向、2026-08-23 阅读与方向记录及未填完的模板。
-- 依用户指定，本文以 A 描述当前提案设计，以 B 补充背景与演变；不把 B 的旧候选问题自动并入当前研究范围。
-- **OPEN QUESTION**：A 的正式批准状态及研究方向最终确定日期未见明确记录。本次未重新核对论文原文、Zotero 或外部网站；文献观点仅按资料中的表述整理。
+- 依用户指定，本文以 C 描述当前修订稿，以 A 保留设计来源、B 补充背景与演变；不把 B 的旧候选问题自动并入当前研究范围。
+- **OPEN QUESTION**：A 的正式批准状态及研究方向最终确定日期未见明确记录。前次 review 已核对 Probing-RAG Algorithm 1、Knowing Before Answering §2.4、Skill-RAG §§3.1–3.2；不等于完整 novelty search 或所有参考文献核验。来源链接见修订说明。
 
 ## 3. 当前研究目标与 research questions
 
@@ -25,14 +25,12 @@ Updated: 2026-09-09
 
 **CONFIRMED — 当前提案内容**（A：Introduction、Expected Contributions；main.tex）：
 
-当前题目为 **Distinguishing Evidence Insufficiency from Evidence-Sufficient Errors in RAG Using Post-Generation LLM States**。研究初次 RAG 回答已经被独立判定为错误后，生成后内部状态能否区分两类独立标注的证据条件，并检验这种分类能否帮助选择恢复动作。
+当前修订稿题目为 **Distinguishing Evidence Insufficiency from Evidence-Sufficient Errors in RAG Using Post-Generation LLM States**；此前题目为 Diagnosing Post-Retrieval Failure from Internal LLM States。标题变化不改变下面的 RQ1/RQ2。研究初次 RAG 回答已经被独立判定为错误后，生成后内部状态能否区分两类独立标注的证据条件，并检验这种分类能否帮助选择恢复动作。
 
 - **RQ1**：Among RAG attempts known to be incorrect, can post-generation internal states distinguish contexts independently labeled as evidence-insufficient from contexts labeled as evidence-sufficient?
 - **RQ2**：Can this classification improve recovery-action selection when additional retrieval and evidence-grounded reasoning or verification are both evaluated on each failure?
 
-拟议贡献是明确标签/纳入规则下的受控诊断程序、匹配的生成前/生成后/可观察特征增量预测比较，以及恢复动作效用评估。v1.4 明确采用标准 probe 组件，不把 post-generation timing、pooling 或线性 readout 本身包装成新方法。这些是提案目标，不是已有成果；当前阶段仍为提案与实验协议准备。
-
-**CONFIRMED（文稿状态，2026-09-09）**：v1.4 新增近邻方法与 baseline 对照表、区分外部真值 $z$ 与预测 $p$ 的诊断图，以及贯穿标签、预测和配对恢复评估的虚构案例；压缩 decoding 操作说明，并明确匹配文本对照、单人审核限制、工程 smoke 与状态采集路径边界。六页 PDF 已编译并逐页检查；21 个引用键解析完整。此为文稿 QA，不是研究验证或导师批准。
+当前 v1.6pro 拟议贡献收拢为两项：独立证据标签监督的生成后诊断方法，以及 EI 分数驱动的恢复选择策略。匹配 pre/post、correctness-trained probe、可观测/文本基线与 artifact controls 支持第一项检验；同一失败的双动作与固定策略/oracle 支持第二项检验。它们是拟议对象与评价设计，不是新算子或已有实验成果。当前阶段为 v1.6pro 源稿审阅；实验继续暂停。
 
 ## 4. Adaptive RAG 背景与方向演变
 
@@ -71,6 +69,8 @@ Updated: 2026-09-09
 
 ## 6. Proposal 已明确写出的研究设计
 
+以下 A/v1.2/v1.3 条目保留设计演变；当前文稿细化以本节 v1.6pro 更新和第 7 节为准，执行批准仍单独记录。
+
 **CONFIRMED — 拟议设计，尚未实施**（A：Proposed Method、Evaluation Plan）：
 
 - 最小 pilot 使用一个开放权重、instruction-tuned、decoder-only 的 7–8B LLM。
@@ -81,6 +81,24 @@ Updated: 2026-09-09
 - 每个保留的失败样本都执行两种恢复干预：额外检索，以及受约束、基于证据的重新推理或验证。
 - 依据纠正答案是否成功选择 oracle action；两者均成功时选成本更低者。恢复分支用于效用评估。
 - 不将表征可分性解释为错误原因的因果证明。
+
+### v1.2 method specification — draft, not protocol freeze
+
+**CONFIRMED（历史 v1.2 文档状态）**：该版增加离线证据构造→固定模型生成→独立 A/S 过滤→逐层提取与 probe→验证选择→测试的流程图，区分既有生成器、离线评价工具与待研究诊断流程；新增明确标为 fictional 的 EI/EU 示例。
+
+**WORKING HYPOTHESIS / PROPOSED SPECIFICATION（2026-09-08，尚未冻结）**：采用 binary logistic readout、训练集拟合预处理、validation macro-F1 选层和 regularisation；分类阈值暂拟 0.5，MLP 仅作敏感性分析。recovery-policy validation 按题与 probe-selection validation 分开。
+
+候选 recovery policy 按 EI 分数阈值选择 retrieval 或 original-context verification，在 policy-validation 上最大化恢复正确率，平局按 generated tokens；包含两种常量策略。test 上每个失败都运行两种动作供离线评估，policy 不读取 test outcomes。拟议 oracle 按正确性、再按 recovery tokens 排序，两者都平局则两种动作均可；accuracy regret 定义为 oracle 成功减去选中动作成功。both-failed 案例单独报告。tokens 仅是代价代理，不声称完整计算成本。
+
+上述是可评审的草案细化，不表示导师批准或运行过；冻结前仍需核对可行性、分区样本数与参数。没有以本文自动解决下列提取协议问题。
+
+### v1.6pro manuscript design — proposed, not protocol freeze
+
+**CONFIRMED（文稿状态）**：R1–R5 已写入本版源稿。Preliminaries 介绍已有 pooling/readout，Figure 1 蓝虚线表示本研究组合用途，Figure 2 分别检验 RQ1 预测与 RQ2 恢复价值。加入正确性训练分数对照和文本对照，未复现或运行对应实验。
+
+**PROPOSED / OPEN QUESTION**：采用来源保真的 passage-level 替换 `C+=B⊕p*`、`C−=B⊕d`。p* 包含必要关系，d 为同源相关但不支持的候选；审核 B+d 的完整关系链、标题、别名和替代路径。该设计不声称单事实因果隔离。BM25 是词汇检索参考，dense/reranking 为候选；具体方法在独立构造校准集上依据有效候选率、匹配质量、相关性和审核成本选择，不依赖目标模型答错或 probe 结果。粒度、语料、数值和审核方式尚未批准。
+
+**WORKING HYPOTHESIS**：生成后状态在 A=0 中比匹配 pre-answer / correctness-derived / 文本信号提供更有用的证据条件信息，并可能改善恢复。SURE-RAG、Lat-Defuse、The Distracting Effect、MuSiQue 等已有交叉工作已加入来源比较；不能据此宣称完整 novelty search、首创 sufficiency/probing 或已证实因果机制。来源：proposal/v1.6pro/SOURCE_AUDIT_v1.6pro.md。
 
 ### Hidden-state extraction protocol — OPEN QUESTION
 
@@ -96,12 +114,16 @@ Updated: 2026-09-09
 
 来源：A/proposal_body.tex，Internal-State Failure Diagnosis；2026-09-07 用户要求显式保留未决协议。本轮未确定任何提取选项。
 
+**CONFIRMED（2026-09-09，工程诊断；不冻结协议）**：现有 NF4 smoke 配置下，cached generation states 与 full-sequence / identical-prefix `use_cache=false` states 高度相似但并非逐值等价。512-token 虚构 prompt 的同 prefix 对照中，prompt prefill 的 29 个返回索引逐值相等；生成 token 的 embedding 相等，但 Transformer states 的最坏绝对差为 0.25、最坏相对 L2 约 0.002403。生成 step 与 token 存在一位时序关系：step 0 是 prompt prefill；step i>0 包含 generated token i−1；最终新生成 EOS 没有自己的 cached state。证据与完整限制见 `docs/MODEL_FEASIBILITY.md`、`docs/model_checks/2026-09-09-cache-alignment.json` 和 `...cache-prefix-alignment.json`。
+
+**OPEN QUESTION**：正式研究采用 cached-generation states 还是统一的 full-forward states、是否需要 EOS state、如何验证提取路径差异不会改变 probe 结论，尚未决定。训练/validation/test 不得静默混用两条路径。
+
 ## 7. 数据集与标注
 
 **CONFIRMED — 提案中的暂定选择**（A：Evaluation Plan）：
 
 - 使用带显式 supporting-fact annotations 的 multi-hop QA benchmark，**HotpotQA 为 provisional 候选**，并非已完成选型、下载或处理。
-- 对每题构造 C+：保留标注的必要支持；构造 C−：删除一个必要 supporting fact，用长度匹配的 distractor 替换，保持文档数量和近似上下文长度。
+- 历史 A/v1.5：C+ 保留支持，C− 删除必要 supporting fact 并做长度匹配替换。当前 v1.6pro 提出整段来源保真替换并明确其多事实变化限制；该粒度尚待审核，不把旧版的单 fact 说法当作已实现干预。
 - 证据标签由支持证据协议产生，不依赖模型回答或 probe。
 - 同一题的 C+/C− 必须留在同一 split；按原始问题或问题模板分组划分 train / validation / test。
 - 使用 answer-entity masking、lexical-overlap matching 和 length-matched replacement 检查表面线索捷径。
@@ -123,6 +145,7 @@ Updated: 2026-09-09
 - Observable baselines：answer confidence、prompted sufficiency judgments、context-only classification、answer-entity presence、lexical overlap。
 - Negative control / ablation：shuffled labels、layer-wise comparisons、pre-answer vs post-answer；小型 MLP 为敏感性分析。
 - Recovery 对照：固定额外检索、固定重新推理/验证，以及逐样本 oracle action selector。
+- v1.5 将 Probing-RAG 的生成后 pooling 作为 answer-mean 特征家族的来源，不再另列重复的 Probing-RAG-style feature baseline。核心比较在同一 EI/EU 子集、生成过程和 readout 家族下比较 pre-answer / answer-mean / final-position；不承诺完整 controller 复现。v1.6pro 进一步明确 correctness-trained 分数与独立 S-trained 分数的对照，并加入 q,C / q,C,answer 文本比较；具体执行定义待审核。若使用 gold-answer entity 特征，仅作为离线 shortcut control，不作为 deployable policy 输入。
 
 Adaptive-RAG、SeaKR、CtrlA、Probing-RAG、Skill-RAG 等是相关工作，不能据引用就视为已承诺复现的实验 baseline。
 
@@ -137,7 +160,7 @@ Adaptive-RAG、SeaKR、CtrlA、Probing-RAG、Skill-RAG 等是相关工作，不�
 - 成本：retrieval count、generated tokens、latency。
 - B 的 retrieval recall、context precision / evidence density 等为早期讨论维度，未在 A 中确定为本 pilot 的主指标。
 
-**OPEN QUESTION**：答案正确性评分规则（是否使用 EM / token F1 等）、regret 公式、成本归一化、两种动作都失败或成本相同时如何定义 oracle、bootstrap 单位及置信水平尚未明确。
+**OPEN QUESTION / 草案状态**：答案正确性规则仍未决定。v1.2 提出 accuracy regret、token tie-break、set-valued oracle 和 95% question-group bootstrap 的候选定义，但尚未冻结；bootstrap 次数、完整成本度量及执行参数仍需确认。
 
 ### Answer correctness A(q,y) — OPEN QUESTION / 样本生成前置条件
 
@@ -159,9 +182,9 @@ Adaptive-RAG、SeaKR、CtrlA、Probing-RAG、Skill-RAG 等是相关工作，不�
 
 SELF-RAG 标为 Previously studied；GraphRAG 为 Background only / not deeply read；FLARE 为 Background / not yet systematically read。
 
-**CONFIRMED — 当前提案引用关系**：
+**CONFIRMED — 原始 A 的引用关系（历史）**：
 
-A 的 bibliography 有 21 个条目，正文引用覆盖这 21 个条目。与当前问题最接近的引用包括 Sufficient Context、Probing-RAG、SeaKR、CtrlA、Skill-RAG、Knowing Before Answering、Interpretable Uncertainty、TIRESRAG-R1、D2R-RAG，以及 knowledge boundary survey 和 Ni et al. 的 internal-states 工作；另有 RAGChecker、S2G-RAG、Search-R1、R-Search、Search Wisely、HotpotQA 等。完整键与元数据保留在 proposal/references.bib。
+A 的 bibliography 有 21 个条目，其原正文引用覆盖这 21 个条目。v1.6pro 的当前 13 项引用及新增来源见 C/SOURCE_AUDIT；旧引用列表不等于当前稿引用列表。与当前问题最接近的引用包括 Sufficient Context、Probing-RAG、SeaKR、CtrlA、Skill-RAG、Knowing Before Answering、Interpretable Uncertainty、TIRESRAG-R1、D2R-RAG，以及 knowledge boundary survey 和 Ni et al. 的 internal-states 工作；另有 RAGChecker、S2G-RAG、Search-R1、R-Search、Search Wisely、HotpotQA 等。完整键与元数据保留在 proposal/references.bib。
 
 **OPEN QUESTION**：上述新增引用的逐篇阅读深度没有独立阅读记录。A/README 称包含最新核对的 Skill-RAG，但本次未复核原文，不据此升级全部文献为“已读 / 已验证”。DPR source note 明确标为 needs-verification，缺 citekey 与原文 locator。
 
@@ -179,31 +202,83 @@ University of Auckland 三个月本科研究项目，导师记录为 Dr. Miao Qi
 
 ### Resource constraints — implementation blocker
 
-以下均为 **OPEN QUESTION**，尚未确认：exact 7–8B model、GPU source、available VRAM、inference precision、batch size、number of examples、hidden-state storage strategy。
+**USER-CONFIRMED（2026-09-09）**：当前只有用户本人可参与人工答案与证据审核，没有第二位独立审核者。单人复查不等于独立双审，不能报告 inter-rater agreement；候选流程及限制见 `docs/PRE_SAMPLE_PROTOCOL_DRAFT.md` 附录 A。具体审核规模、间隔、争议处理与审计比例仍为 OPEN QUESTION。
+
+**USER-CONFIRMED（2026-09-09）**：接下来几天用户每天可投入约 30–60 分钟人工审核。这是可用时间说明，不是已测单题耗时或总完成时间。当前具体候选流程见同一草案附录 B。
+
+**USER-CONFIRMED（2026-09-08）**：当前只能使用个人电脑。CPU 为 Intel Core i7-13650HX，RAM 为 32.0 GB（用户报告可用 31.6 GB），系统为 64 位 x64；独立显卡为 NVIDIA GeForce RTX 4060 Laptop GPU（8 GB），另有 Intel UHD Graphics（用户报告 128 MB）。CPU、RAM 和系统信息未作独立设备核验。
+
+**CONFIRMED（2026-09-08，本机只读检查）**：`nvidia-smi --query-gpu=name,memory.total,memory.free,driver_version --format=csv` 返回 RTX 4060 Laptop GPU、总显存 8188 MiB、驱动 592.00；当次空闲显存 7956 MiB 仅为瞬时读数，不作为实验可用显存保证。此检查不证明 PyTorch/CUDA/量化环境兼容或模型可运行。
+
+**CONFIRMED（2026-09-08，环境验证）**：已建立项目独立 Python 3.12.14 环境，锁定 PyTorch 2.14.0+cu130、Transformers 5.16.1、Accelerate 1.14.0、bitsandbytes 0.50.2 等依赖。CUDA 设备识别、FP16 矩阵计算和小型 NF4 算子通过；具体版本与复现方法见 `docs/ENVIRONMENT.md`，脚本见 `scripts/check_environment.py`，结果见 `docs/environment_checks/2026-09-08.json`。
+
+**CONFIRMED（2026-09-09，工程 smoke）**：工程候选 Qwen2.5-7B-Instruct 固定 revision 已在本机以 NF4 double quantization、FP16 compute、SDPA、batch 1、GPU 0 完成加载、512/1024/2048-token 短答案生成、full-forward hidden-state 形状/数值核对及 safetensors 保存读取。全部参数位于 `cuda:0`；最大 PyTorch reserved peak 约 6.02 GiB。证据与限制见 `docs/MODEL_FEASIBILITY.md` 和 `docs/model_checks/2026-09-09-smoke.json`。
+
+**OPEN QUESTION**：最终研究 checkpoint、是否采用该 NF4 数值配置、正式 compute dtype / inference precision、batch size、number of examples、上下文与输出长度、hidden-state storage strategy 仍未冻结。工程 smoke 不验证更长答案/上下文、batch>1、正式吞吐、量化对研究结论的影响，或 full-forward 与 cached-generation states 的等价性。若采用量化，研究结论须明确对应所用量化模型及数值配置，不能默认等同于未量化模型。
 
 **USER-CONFIRMED — 执行约束（2026-09-07）**：在上述内容确定前，不开始大规模实验实现。7–8B 模型范围并不代表具体 checkpoint、精度、设备或状态存储方案已选定。
 
 **OPEN QUESTION — 需确认仍有效**：
 
-1. 历史三个月周期和 laptop 为主的资源背景是否仍有效，可用 GPU / RAM / 云预算是什么？7–8B 内部状态采集是否可行？Presentation 日期和 short paper 篇幅按上方用户确认记录；paper 截止日期仍未定。
+1. 当前仅用个人电脑及其硬件已于 2026-09-08 确认，见上方资源记录；历史三个月周期是否仍适用尚待确认。指定 NF4 smoke 的峰值显存、耗时和小型向量存储已测，但正式样本规模、长答案/上下文、吞吐与总存储需求尚未验证。Presentation 日期和 short paper 篇幅按上方用户确认记录；paper 截止日期仍未定。
 2. A 中更窄的 RQ 是否已获确认？相对 Skill-RAG / Knowing Before Answering 等最近工作的区别是否经原文核实？
 3. B 的旧 Dashboard / Survey Matrix 与 Reading Status 不同步：旧矩阵仍有 In progress / To read，而 2026-08-23 阅读表记录首轮完成；当前以带日期阅读表报告“记录状态”，不消除冲突。
 4. B 的 Scope、Gap、Positioning 和 Overleaf 仍有模板占位；不能宣称完整 literature review、研究缺口或正式提案审批已完成。
-5. A 的数学定义要求已确认错误，框架图却写 incorrect / unreliable；执行协议需统一，本文按 A=0 的正式定义描述范围。
-6. A 的框架图画出 EI→retrieval、EU→reason 分支，但正文要求每个失败都运行两种干预；实施时应以交叉评估文字设计为准，避免把箭头当作真实规律。
+5. 历史 A 图示的 incorrect / unreliable 歧义已在 C 中统一为 A=0；具体 A 的评分规则仍待冻结。
+6. 历史 A 的固定标签→动作图示已在 C 中移除；C 明确验证选择 policy 与每个失败交叉执行两种干预，候选阈值策略尚未冻结。
 7. 是否存在两个资料源之外的实验实现或运行记录？本次没有验证到。
 
 **CONFIRMED — 当前实施状态**：
 
-No implementation/experimental result has been verified yet.
+No formal EI/EU research pipeline or experimental result has been verified yet.
 
-2026-09-06 已建立文档、复制提案并初始化本地 Git；2026-09-07 已清理实验前状态文档。尚未验证到实验实现或运行结果。
+此处指研究管线与研究结果。基础设施已有独立环境、锁定依赖及通过检查的环境脚本。2026-09-09 已下载并校验工程候选 Qwen/Qwen2.5-7B-Instruct，revision 为 a09a35458c702b33eeacc393d103063234e8bc28（证据：`docs/model_checks/2026-09-09-download.json`），并完成指定 NF4 配置的完整模型工程 smoke（证据：`docs/model_checks/2026-09-09-smoke.json`）。最终研究模型与正式协议未冻结；尚未建立研究数据管线、训练 probe 或执行 recovery 实验。
+
+2026-09-06 已建立文档与 Git；2026-09-07 已清理实验前状态；2026-09-08 已按导师反馈形成 v1.2 修订稿。尚未验证到实验实现或运行结果。
 
 ## 12. Current infrastructure status
 
+**CONFIRMED（2026-09-10，本次只读 Git 核对）**：原本地 main 的 HEAD 为 bfc9546，既有未提交修改保留；本轮已 fetch 核实 GitHub main 的 v1.4 提交 e18f859，并从该历史准备独立发布提交。发布版本与原工作目录分别核对，不把原本地分支当作已自动同步。以下 2026-09-07 记录是历史快照。
+
 - **CONFIRMED（2026-09-07，本地 Git）**：Local Git repository 已建立，当前分支为 main，origin 为 https://github.com/elon9527666-maker/Adaptive-RAG-Research.git。
-- **CONFIRMED（本地 Git）**：基线提交为 7efe5f6（Initialize research context and proposal baseline），本地 main 与 origin/main 指向同一提交。
+- **CONFIRMED（2026-09-07 历史本地 Git）**：基线提交为 7efe5f6（Initialize research context and proposal baseline），本地 main 与 origin/main 指向同一提交。
 - **USER-CONFIRMED（2026-09-07）**：GitHub private repository 为 elon9527666-maker/Adaptive-RAG-Research，default branch 为 main，初始基线已 push。
 - **USER-CONFIRMED（2026-09-07）**：ChatGPT 已验证可从 GitHub 读取 PROJECT_CONTEXT.md 和 NEXT_STEPS.md。
 - 本轮依据本地 git status、git branch -avv、git remote -v、git log，以及用户确认核实；未联网重验远端可见性、默认分支或 ChatGPT 读取能力。
 - 项目状态维护遵循根目录 AGENTS.md：重要任务前阅读四份状态文档，有实质变化时按证据更新；不得把会话记忆作为唯一依据，不自行 push。
+
+## v1.3 operational clarification — proposed, not frozen
+
+**USER-CONFIRMED（2026-09-08，对话）**：采用题目 Distinguishing Evidence Insufficiency from Evidence-Sufficient Errors in RAG Using Post-Generation LLM States。RQ1/RQ2 不变。
+
+**CONFIRMED（文档状态）**：v1.3 已写入下列候选定义；来源为本轮用户授权修改及此前 Action B / decoding 讨论，详见 proposal/REVISION_NOTES_v1.3.md，不代表导师批准或实验完成。此前“重新推理/验证”的宽泛称呼由此具体化。
+
+**WORKING HYPOTHESIS / PROPOSED SPECIFICATION**：B=一次 EVAR 调用，输入 q、原 C、原答案，核对 passage IDs 后保留/修正答案；不增加证据、工具、gold label 或“你答错了”的反馈。A=补充检索后使用相同核对/修正指令、原答案、解码和生成上限。直接 retry 为额外对照，不加入两动作 oracle。弃答暂拟计恢复失败并单报弃答率，标记/解析/计分未冻结。
+
+**PROPOSED SPECIFICATION**：先在完全独立于正式 splits 的 preflight 题集核查模型推荐设置；适用时比较 greedy 与推荐采样，记录循环、截断、正确性和代价；采样使用预定多个 seeds。不按 EI/EU 可分性选择设置。正式生成前冻结有效配置，不沿用另一条生成轨迹的 A 标签或 hidden states。
+
+**OPEN QUESTION**：模型/thinking mode、preflight 数量与接受标准、评分、seed 数量与值、解码参数、预算、停止与弃答规则、检索组装仍待确定。此前提取协议和本机可行性 blocker 保留。
+
+**CONFIRMED（2026-09-09，synthetic engineering check；不冻结 decoding）**：在 6 条虚构短答案输入上，greedy 2 次与 sampling seeds 11/22/33 共 30 条轨迹全部正常 EOS 结束、无截断/重复，且每题五条 token trajectory 完全相同。极简工程 reference match 只得到每轮 4/6，因为 `Ember laboratory` / `The silver bell.` 与短 reference 形式不同。该结果说明此 synthetic set 不能区分 decoding，也不能替代 A(q,y)/aliases；详见 `docs/MODEL_FEASIBILITY.md` 和 `docs/model_checks/2026-09-09-decoding-behavior.json`。
+
+## Historical v1.5 manuscript presentation — 2026-09-10
+
+**USER-CONFIRMED**：v1.5 采用精简研究论文体例；项目实施状态、待批准参数和交接提示放在外部状态文件，不在正文重复。用户本轮要求源稿，不生成 PDF。研究范围、RQ 和实验暂停保持不变。
+
+**CONFIRMED（历史 v1.5 文稿）**：该版新增独立标签/预测诊断图、选择与测试流程图、近邻比较表和贯穿示例；图表表达设计与假设，不表达已测结果。源文件静态检查通过，未编译或进行版面检查。现有协议草案的开放问题继续有效；L2 penalty 等文稿细化属于候选方法说明，不是批准执行。证据：proposal/v1.5/REVISION_NOTES_v1.5.md、OPEN_ITEMS_v1.5.md、VALIDATION_v1.5.json。
+
+## Distractor construction target — 2026-09-10
+
+**USER-CONFIRMED**：controlled C− 目标为 relevant but non-supporting evidence / retrieval-hard distractor；与问题、实体和主题相关，但不得恢复缺失必要关系或形成替代完整支持链，不主动制造错误/冲突事实。
+
+**OPEN QUESTION / PROPOSED**：v1.6pro 已写出同源候选检索、完整上下文审核和表面审计流程，并选择 passage-level 作为可审阅的文稿方案。具体 miner、粒度的执行批准、语料、门槛及复核程序仍未冻结；原有 A/S 要求继续有效。R5 已落实到源稿，见 proposal/v1.6pro/OPEN_ITEMS_v1.6pro.md。该描述不保证任何真实样本 S=0，不表示执行恢复。
+
+## User PDF review and version provenance — 2026-09-10
+
+**USER-CONFIRMED**：本轮用户允许检查后上传 GitHub。
+
+**CONFIRMED**：用户提供 v1.5 / v1.6pro PDF，各 6 页，已逐页查看并与对应源稿核对关键内容。PDF 原样归档；未拿到原构建日志，不声称复现编译。v1.6pro 为当前研究讨论稿，仍有 Figure 2 训练范围说明和排版优化项，见 docs/PDF_REVIEW_v1.6pro.md。历史“未有 PDF/未检查版面”适用于源稿创建阶段，不代表当前归档情况。
+
+**CONFIRMED（证据协调）**：GitHub e18f859 已包含 v1.4，当前发布基于其历史继续，保留根目录旧稿。此前本地找不到 v1.4 是范围受限的检查记录，不再作为远端缺失的判断。
+
+**OPEN QUESTION**：用户允许上传不等于已认可所有文稿设计；实验暂停、A/S、替换粒度和模型/解码/提取/恢复参数均保持未冻结。

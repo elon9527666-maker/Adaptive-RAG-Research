@@ -4,18 +4,22 @@
 
 **Current focused study:** Distinguishing Evidence Insufficiency from Evidence-Sufficient Errors in RAG Using Post-Generation LLM States
 
+2026-09-10：当前 v1.6pro 英文源稿位于 `proposal/v1.6pro/`，入口为 `proposal/v1.6pro/main.tex`。本版整合 R1–R5 和更直接近邻文献，重写 Introduction、两项 contribution、Preliminaries、两幅图、distractor 构造与例子。修订说明、来源审计和未决协议见该目录的 REVISION_NOTES_v1.6pro.md、SOURCE_AUDIT_v1.6pro.md、OPEN_ITEMS_v1.6pro.md。已接收并逐页核对用户编译的 PDF，见 `proposal/v1.6pro/manuscript_v1.6pro.pdf`；讨论稿问题见 `docs/PDF_REVIEW_v1.6pro.md`。旧 v1.5 已归档；GitHub 根目录保留 v1.4 历史版本。
+
 当前研究不是泛泛比较 Adaptive-RAG 策略，而是在已知错误的 RAG attempts 中研究 EI / EU 区分及 recovery-action selection。当前 pilot 定位为 controlled mechanistic / diagnostic pilot；这里的 mechanistic 不表示已建立因果解释，也不表示完整建模真实 RAG failure distribution。
 
-本项目研究：在初次 RAG 回答已被独立确认错误后，生成后的 LLM 内部状态能否区分“证据不足”和“证据充分但仍答错”，并帮助选择额外检索或基于证据的重新推理 / 验证。
+本项目研究：在初次 RAG 回答已被独立确认错误后，生成后的 LLM 内部状态能否区分“证据不足”和“证据充分但仍答错”，并帮助选择额外检索或原证据核对与答案修正（EVAR，候选定义）。
 
-当前阶段：proposal v1.4 已形成并完成文稿 QA，实验协议仍在准备中。
-**No implementation/experimental result has been verified yet.**
+当前阶段：v1.6pro 源稿与用户 PDF 已完成复查并作为讨论稿归档；实验流程仍按用户要求暂停。已有文献阅读记录、工程可行性证据和待审核协议草案。
+**No formal EI/EU research pipeline or experimental result has been verified yet.**
+
+2026-09-08 已建立项目独立 GPU 环境，通过 CUDA 和小型 NF4 算子检查。2026-09-09 已完成固定 revision 的 Qwen2.5-7B-Instruct 下载/哈希校验与 NF4 离线工程 smoke；512/1024/2048-token 虚构短答案案例的加载、生成、full-forward 状态形状/有限性和保存读取通过，最大 PyTorch reserved peak 约 6.02 GiB。另已测量 cached-generation 与 full-forward / identical-prefix states：高度相似但不逐值等价，正式提取路径仍须冻结。6 题 synthetic decoding behavior check 中 greedy 与三个 sampling seeds 轨迹完全相同，只排除了明显终止/截断问题，不能选择正式 decoding。上述结果不冻结正式模型、量化、decoding 或状态提取协议，也没有生成 EI/EU 研究数据。环境与模型证据见 [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) 和 [docs/MODEL_FEASIBILITY.md](docs/MODEL_FEASIBILITY.md)，最新交接见 [docs/HANDOFF.md](docs/HANDOFF.md)。
 
 ## 项目事实源
 
 `docs/PROJECT_CONTEXT.md`、`docs/PROGRESS.md`、`docs/NEXT_STEPS.md` 是项目状态的 **canonical source of truth**，供 ChatGPT、Codex 与未来 GitHub 协作共同使用。开始工作前阅读，完成工作后按证据更新。区分 CONFIRMED、USER-CONFIRMED、WORKING HYPOTHESIS、OPEN QUESTION；不得把计划写成成果。
 
-本仓库已建立本地 Git 和 origin remote（https://github.com/elon9527666-maker/Adaptive-RAG-Research.git）。GitHub `main` 是共享协作分支；当前提交与同步状态应以 `git log`、`git status` 和远端 ref 的实时检查为准，不从文档中的历史快照推断。状态维护遵循根目录 AGENTS.md；只有明确授权才 push。
+本仓库已建立本地 Git 和 origin remote（https://github.com/elon9527666-maker/Adaptive-RAG-Research.git）。初始基线提交为 7efe5f6；当前 HEAD 和同步状态以实际 git status / git log 为准。用户于 2026-09-07 确认：GitHub 仓库为 private、default branch 为 main、基线已 push，且 ChatGPT 已成功读取 PROJECT_CONTEXT.md 与 NEXT_STEPS.md；这些远端属性及读取验证本轮未独立重验。状态维护遵循根目录 AGENTS.md；只有明确授权才 push。
 
 ## 目录
 
@@ -25,10 +29,15 @@
 | docs/PROGRESS.md | 已发生的工作、实际实现与结果 |
 | docs/NEXT_STEPS.md | 当前最重要的 3–5 项行动 |
 | docs/DECISIONS.md | 重要研究决策及其证据 |
-| proposal/ | 当前 v1.4 LaTeX 源码、PDF、bibliography、模板及 v1.2--v1.4 修订记录；入口 main.tex |
+| docs/ENVIRONMENT.md | 已验证的软件环境、使用方法与重建步骤 |
+| docs/environment_checks/ | 小型基础设施检查的可追溯证据，不是研究结果 |
+| docs/model_checks/ | 候选模型下载及离线工程 smoke 摘要，包括保留的失败尝试 |
+| scripts/ | 环境安装与验证工具，当前不含研究实验管线 |
+| pyproject.toml / uv.lock / .python-version | 已锁定的 Windows GPU 依赖和 Python 版本 |
+| proposal/ | v1.6pro/ 为当前源稿和已审核讨论稿 PDF；v1.5/ 为历史版本，GitHub 根目录保留 v1.4；入口 v1.6pro/main.tex |
 | experiments/ | 后续实验协议、配置和运行记录，当前无实验 |
 | src/ | 后续研究实现，当前无代码 |
-| results/ | 后续可追溯实验结果，当前无结果 |
+| results/ | 本地 raw 工程 artifacts 与后续实验结果目录；当前没有正式研究结果 |
 
 空目录中的 .gitkeep 仅使目录可被 Git 跟踪，不代表已有实现。
 资料来源、版本差异及解释边界见 PROJECT_CONTEXT.md；原始 A/B 文件均未改动。
