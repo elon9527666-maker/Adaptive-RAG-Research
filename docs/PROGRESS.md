@@ -4,6 +4,14 @@ Updated: 2026-09-10
 
 以下仅记录已发生事项。CONFIRMED 表示资料有明确记录，不代表本次重新验证了论文实验。
 
+## 2026-09-10：v1.6pro-r1 方法、图表和贯穿例子修订
+
+- **USER-CONFIRMED**：用户允许继续改动，要求检查 Proposed Method 的精确性及图、例子联动；此前 GitHub 上传授权继续适用于本轮文稿同步。
+- **CONFIRMED（文稿）**：新增 proposal/v1.6pro-r1/；明确 BCE + L2、eligible training set、训练内 scaling、分类阈值 kappa 与恢复阈值 tau。Figure 1 编号步骤与 Table I、III-C 的 Book A/Mira/Luma/Nero 案例及 Figure 2 相互对应；correctness-control 训练图示修正为 A=0/A=1。未改变标题、RQ1/RQ2、13 项 bibliography。
+- **CONFIRMED（验证）**：源码成功编译六页；最终六页已渲染查看。修复旧末页空栏、Table I 标签折行和数学指示符字形；引用键和交叉引用检查通过，最终日志无 overfull、missing character 或 undefined reference。仍有 underfull/字体初始化警告，无对应可见缺陷。证据：proposal/v1.6pro-r1/METHOD_REVIEW.md、VALIDATION.json、build.log。
+- **边界**：此为文稿细化；A/S、token/EOS/layer、模型/解码及其他执行配置未冻结，没有新实验代码、正式样本、probe、recovery 或研究结果。原工作区未提交工程文件继续保留；发布沿用独立副本。
+- 前次 v1.6pro 归档已发布到 GitHub main，提交 c5d20a2；下面旧进展条目中的问题描述对应其历史版本，本轮 r1 已处理。
+
 ## 2026-09-10：用户 PDF 复查与 GitHub 版本归档
 
 - **USER-CONFIRMED**：用户提供两份 PDF，要求重新检查并允许上传 GitHub。

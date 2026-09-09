@@ -13,7 +13,7 @@ Updated: 2026-09-10
 ## 2. 来源及适用范围
 
 - **A**：原始提案目录 `C:\Users\35526\Documents\Codex\2026-09-04\cho\outputs\ieee_adaptive_rag_proposal`。2026-09-06 正文、入口和参考文献曾原样复制为本仓库 `proposal/proposal_body.tex`、`proposal/main.tex`、`proposal/references.bib`，并保留 README 和 IEEEtran.cls。
-- **C（当前修订稿）**：2026-09-10 的 `proposal/v1.6pro/main.tex` 与 `proposal/v1.6pro/proposal_body.tex`；R1–R5 修订说明、来源审计和开放项在同目录。以本地 v1.5 为起点；v1.5、根目录 v1.3、原始 bibliography 和已有 PDF 保留。此前本地未找到 v1.4；本轮已在远端提交 e18f859 核实该版本，GitHub 根目录保留 v1.4，原本地根目录 v1.3 未提交内容继续保留。v1.6pro 的 bibliography 精简为 13 个实际引用条目，包含 5 项新增文献。
+- **C（当前修订稿）**：2026-09-10 的 `proposal/v1.6pro-r1/main.tex` 与 `proposal_body.tex`，对应六页 `manuscript_v1.6pro-r1.pdf`。本次增量版本保留 v1.6pro 的标题、RQ1/RQ2 和 13 项 bibliography，细化既有训练目标与分类/恢复阈值，关联方法图和贯穿例子，并修正上一 PDF 的三项排版/图示问题。证据：同目录 METHOD_REVIEW.md、VALIDATION.json。文献来源审计与未决实施项仍参考 v1.6pro/；历史源稿/PDF 均保留。GitHub 根目录为 e18f859 的 v1.4，原本地旧根目录未提交内容继续保留。
 - **B**：Obsidian 目录 `C:\Users\35526\Documents\Obsidian Vault\paper-reading\proposal`。本次只读，未整体导入。
 - **CONFIRMED**：A 包含具体研究提案；B 同时保留早期方向、2026-08-23 阅读与方向记录及未填完的模板。
 - 依用户指定，本文以 C 描述当前修订稿，以 A 保留设计来源、B 补充背景与演变；不把 B 的旧候选问题自动并入当前研究范围。
@@ -30,7 +30,7 @@ Updated: 2026-09-10
 - **RQ1**：Among RAG attempts known to be incorrect, can post-generation internal states distinguish contexts independently labeled as evidence-insufficient from contexts labeled as evidence-sufficient?
 - **RQ2**：Can this classification improve recovery-action selection when additional retrieval and evidence-grounded reasoning or verification are both evaluated on each failure?
 
-当前 v1.6pro 拟议贡献收拢为两项：独立证据标签监督的生成后诊断方法，以及 EI 分数驱动的恢复选择策略。匹配 pre/post、correctness-trained probe、可观测/文本基线与 artifact controls 支持第一项检验；同一失败的双动作与固定策略/oracle 支持第二项检验。它们是拟议对象与评价设计，不是新算子或已有实验成果。当前阶段为 v1.6pro 源稿审阅；实验继续暂停。
+当前 v1.6pro-r1 拟议贡献收拢为两项：独立证据标签监督的生成后诊断方法，以及 EI 分数驱动的恢复选择策略。匹配 pre/post、correctness-trained probe、可观测/文本基线与 artifact controls 支持第一项检验；同一失败的双动作与固定策略/oracle 支持第二项检验。它们是拟议对象与评价设计，不是新算子或已有实验成果。当前阶段为 v1.6pro-r1 源稿与 PDF 审阅；实验继续暂停。
 
 ## 4. Adaptive RAG 背景与方向演变
 
@@ -184,7 +184,7 @@ SELF-RAG 标为 Previously studied；GraphRAG 为 Background only / not deeply r
 
 **CONFIRMED — 原始 A 的引用关系（历史）**：
 
-A 的 bibliography 有 21 个条目，其原正文引用覆盖这 21 个条目。v1.6pro 的当前 13 项引用及新增来源见 C/SOURCE_AUDIT；旧引用列表不等于当前稿引用列表。与当前问题最接近的引用包括 Sufficient Context、Probing-RAG、SeaKR、CtrlA、Skill-RAG、Knowing Before Answering、Interpretable Uncertainty、TIRESRAG-R1、D2R-RAG，以及 knowledge boundary survey 和 Ni et al. 的 internal-states 工作；另有 RAGChecker、S2G-RAG、Search-R1、R-Search、Search Wisely、HotpotQA 等。完整键与元数据保留在 proposal/references.bib。
+A 的 bibliography 有 21 个条目，其原正文引用覆盖这 21 个条目。v1.6pro 的当前 13 项引用及新增来源见 proposal/v1.6pro/SOURCE_AUDIT_v1.6pro.md；旧引用列表不等于当前稿引用列表。与当前问题最接近的引用包括 Sufficient Context、Probing-RAG、SeaKR、CtrlA、Skill-RAG、Knowing Before Answering、Interpretable Uncertainty、TIRESRAG-R1、D2R-RAG，以及 knowledge boundary survey 和 Ni et al. 的 internal-states 工作；另有 RAGChecker、S2G-RAG、Search-R1、R-Search、Search Wisely、HotpotQA 等。完整键与元数据保留在 proposal/references.bib。
 
 **OPEN QUESTION**：上述新增引用的逐篇阅读深度没有独立阅读记录。A/README 称包含最新核对的 Skill-RAG，但本次未复核原文，不据此升级全部文献为“已读 / 已验证”。DPR source note 明确标为 needs-verification，缺 citekey 与原文 locator。
 
@@ -263,7 +263,7 @@ No formal EI/EU research pipeline or experimental result has been verified yet.
 
 ## Historical v1.5 manuscript presentation — 2026-09-10
 
-**USER-CONFIRMED**：v1.5 采用精简研究论文体例；项目实施状态、待批准参数和交接提示放在外部状态文件，不在正文重复。用户本轮要求源稿，不生成 PDF。研究范围、RQ 和实验暂停保持不变。
+**USER-CONFIRMED**：v1.5 采用精简研究论文体例；项目实施状态、待批准参数和交接提示放在外部状态文件，不在正文重复。当时用户要求源稿，不生成 PDF；后续已授权 PDF 检查与继续修改，当前 r1 已重新编译。研究范围、RQ 和实验暂停保持不变。
 
 **CONFIRMED（历史 v1.5 文稿）**：该版新增独立标签/预测诊断图、选择与测试流程图、近邻比较表和贯穿示例；图表表达设计与假设，不表达已测结果。源文件静态检查通过，未编译或进行版面检查。现有协议草案的开放问题继续有效；L2 penalty 等文稿细化属于候选方法说明，不是批准执行。证据：proposal/v1.5/REVISION_NOTES_v1.5.md、OPEN_ITEMS_v1.5.md、VALIDATION_v1.5.json。
 
@@ -277,7 +277,7 @@ No formal EI/EU research pipeline or experimental result has been verified yet.
 
 **USER-CONFIRMED**：本轮用户允许检查后上传 GitHub。
 
-**CONFIRMED**：用户提供 v1.5 / v1.6pro PDF，各 6 页，已逐页查看并与对应源稿核对关键内容。PDF 原样归档；未拿到原构建日志，不声称复现编译。v1.6pro 为当前研究讨论稿，仍有 Figure 2 训练范围说明和排版优化项，见 docs/PDF_REVIEW_v1.6pro.md。历史“未有 PDF/未检查版面”适用于源稿创建阶段，不代表当前归档情况。
+**CONFIRMED**：用户提供 v1.5 / v1.6pro PDF，各 6 页，已逐页查看并与对应源稿核对关键内容。PDF 原样归档；未拿到原构建日志，不声称复现编译。v1.6pro 当时作为研究讨论稿归档，其 Figure 2 训练范围说明和排版问题见 docs/PDF_REVIEW_v1.6pro.md；当前 v1.6pro-r1 已修复这些问题并完成六页编译/视觉复查，见 proposal/v1.6pro-r1/METHOD_REVIEW.md。历史“未有 PDF/未检查版面”适用于源稿创建阶段，不代表当前归档情况。
 
 **CONFIRMED（证据协调）**：GitHub e18f859 已包含 v1.4，当前发布基于其历史继续，保留根目录旧稿。此前本地找不到 v1.4 是范围受限的检查记录，不再作为远端缺失的判断。
 

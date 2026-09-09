@@ -1,0 +1,39 @@
+{
+  "date": "2026-09-10",
+  "version": "v1.6pro-r1",
+  "pages": 6,
+  "references": 13,
+  "figures": 2,
+  "tables": 2,
+  "cross_references_resolved": true,
+  "rq_title_unchanged": true,
+  "bibliography_unchanged": true,
+  "overfull_missing_character_undefined_errors": false,
+  "visual_review": {
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "result": "No visible clipping, overlap, missing glyphs or broken labels; final columns populated",
+    "method_figure_example_linkage": "Figure 1 Steps 1-5; Table I; Section III-C; Figure 2"
+  },
+  "warnings": [
+    "five underfull paragraphs",
+    "font setup substitution warnings",
+    "Fontconfig configuration warning"
+  ],
+  "sha256": {
+    "build.log": "9a49ae60858f9664a541ef9fb9e43b918a66120c00b84ffd1422d5f6c79da5e1",
+    "IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    "main.tex": "981e1e2c32bace2e115754296c171bf633352236854a15d9e6f5d0258d14d7d4",
+    "manuscript_v1.6pro-r1.pdf": "578ae266530c169c77096f6137d9a5ea216286b7e05e0aa3900f5cb38bd0e99f",
+    "METHOD_REVIEW.md": "b60dbd7e1c2f1e893f8ad565528081c0a4218b4a3b8869389aa29693a9dcad75",
+    "proposal_body.tex": "90471c4896dee0ab63a212cf41927f70d7e94fb71dcdea505e7c1b3d08855232",
+    "README.md": "0b51954ada54dccf39f2d85238f2abb92a80e55273d504ed9d69f1d45303af64",
+    "references.bib": "11dbcb713cb1a0062254e32c8c46f129e2b1011e57b357be68eb35d9c5b7031b"
+  }
+}

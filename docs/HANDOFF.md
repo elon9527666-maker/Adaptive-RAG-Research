@@ -2,6 +2,14 @@
 
 Updated: 2026-09-10
 
+## Current version — v1.6pro-r1, 2026-09-10
+
+当前入口 proposal/v1.6pro-r1/main.tex，对应六页 PDF 已编译并逐页检查。METHOD_REVIEW.md 说明监督/训练/阈值细化及 Figure 1 → Table I/III-C → Figure 2 的联动。标题、RQ 和 bibliography 保留；之前三项 PDF 问题已修复。阅读当前四份状态文档；下方旧“不生成 PDF / 未 push”仅描述历史轮次。
+
+前次归档已发布 c5d20a2。本轮沿用其独立发布副本；原 Adaptive-RAG-Research 工作目录仍保留旧 HEAD 与未提交文件，不能假定已经自动合并。实验继续暂停、协议仍未冻结；不要重复工程检查/模型下载。用户已允许继续文稿修改，并已有 GitHub 上传授权。
+
+---
+
 ## Latest PDF review / publication instruction — 2026-09-10
 
 用户要求重新检查两份 PDF 并允许上传 GitHub。已识别 v1.5 与 v1.6pro，各 6 页，全页检查完成；原样归档至各版本目录。当前讨论稿入口 proposal/v1.6pro/main.tex / manuscript_v1.6pro.pdf。检查问题见 docs/PDF_REVIEW_v1.6pro.md；未改正文或重编 PDF。
