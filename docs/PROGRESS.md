@@ -243,3 +243,12 @@ Updated: 2026-09-10
 - **CONFIRMED（文稿工作）**：依据 `docs/PROPOSAL_V1_3_SUPERVISOR_REVIEW.md` 完成 v1.4；保留标题、RQ1/RQ2、EI/EU、受控研究范围与 EVAR，新增近邻/baseline 对照表、诊断与两阶段评估图、区分真值与预测的虚构案例，并完成五项 P1 表述修订。
 - **CONFIRMED（文稿 QA）**：Tectonic 0.17.0 编译为六页；全部页面已渲染并检查，无可见裁切、重叠、断表或孤立参考文献页。21 个引用键与 bibliography 对齐；最终日志无未解析引用/交叉引用、missing character 或 overfull box。`references.bib` 与 `IEEEtran.cls` 相对本机 v1.3 字节未变。
 - **边界**：本轮没有生成正式样本、训练 probe、运行 recovery 或产生研究结论。v1.4 是 proposal 文稿修订，不表示导师批准或协议冻结。
+
+## 2026-09-10：v2 源码与用户 PDF 归档
+
+- **USER-CONFIRMED**：用户提供 `易凡皓v2.pdf` 并表示“可入仓库”，授权本轮 v2 文稿归档发布。
+- **CONFIRMED（文稿归档）**：新增 `proposal/v2/`，保留已交付源码、原始源码 ZIP 与四份审查快照；用户 PDF 原样复制为 `manuscript_v2.pdf`，8 页、279944 bytes，SHA256 `bce6ba8258faf403d7dec58439dde247c6721dd4dc9e1ef5064cf91d6c23a3ae`。
+- **CONFIRMED（来源边界）**：v2 从 v1.6pro 整合四个模块的审查改动，不表示合并单独 v1.6pro-r1 的全部修改。历史版本保留；源码阶段 README/VALIDATION 等记录也按原字节保留，后续状态见 REPOSITORY_RELEASE.md 与 PDF_REVIEW_v2.json。
+- **CONFIRMED（PDF 检查）**：已渲染并逐页检查全部 8 页。第 4 页 Figure 1 的 “both outcomes” 箭头标签与节点文字重叠；第 8 页仅左栏参考文献 [10]–[13]，留白较大。原 PDF 未修改、未重新编译，不声称最终排版验收或可复现原构建。
+- **CONFIRMED（发布准备）**：使用远端 `4151d6957bc486686b7732fa311917d67dd01284` 的独立副本准备发布，保留原研究工作区。同步 README、proposal/README、PROJECT_CONTEXT、NEXT_STEPS 的当前文稿入口。
+- **边界**：没有改动研究代码、生成样本、运行实验或冻结协议；没有新研究/工程决策，因此 DECISIONS 保持不变。

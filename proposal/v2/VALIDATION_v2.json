@@ -1,0 +1,91 @@
+{
+  "version": "v2",
+  "source_snapshots": {
+    "abstract": {
+      "file": "ABSTRACT_REVIEW_02_2026-09-10.md",
+      "sha256": "a7ab78ce0eb817ef58a9699a41f635d5765b7811cfb49465967d92c16d3584a7"
+    },
+    "introduction": {
+      "file": "INTRODUCTION_REVIEW_02_2026-09-10.md",
+      "sha256": "e8c93864c653f7322f981ec7e459b1a90ac6e409673922ec8f325c060739ad17"
+    },
+    "preliminaries": {
+      "file": "PRELIMINARIES_DRAFT_01_2026-09-10.md",
+      "sha256": "f8d89d00ba541eb467192e943bd866efc42d99203b2b948a4fa938927dcbba60"
+    },
+    "method": {
+      "file": "PROPOSED_METHOD_DRAFT_01_2026-09-10.md",
+      "sha256": "9525739945c4962bf60713b4216614701af37bb0ee9cf5a00fa2fbfe35327348"
+    }
+  },
+  "baseline": {
+    "repository_file": "proposal/v1.6pro/proposal_body.tex",
+    "sha256": "651b75c1921a84fccd631947181a274d385ea305679c1d827400a14ee7640183",
+    "github_text_verified": true
+  },
+  "preservation_checks": {
+    "evidence_construction_subsection_text_unchanged": true,
+    "related_work_through_conclusion_text_unchanged": true,
+    "evar_instruction_unchanged": true,
+    "rq1_rq2_unchanged": true,
+    "title_and_author_unchanged": true,
+    "bibliography_bytes_unchanged": true,
+    "class_bytes_unchanged": true,
+    "review_snapshots_unchanged": true
+  },
+  "pdf_generated": false,
+  "experiments_run": false,
+  "git_changes_made": false,
+  "checks": {
+    "braces_balanced": true,
+    "environments_balanced": true,
+    "labels_unique": true,
+    "cross_references_resolve": true,
+    "citations_resolve": true,
+    "bibliography_keys_unique": true,
+    "all_bibliography_entries_cited": true,
+    "compiled_bibcite_keys_match_source": true,
+    "no_unresolved_reference_or_citation_warnings": true,
+    "no_overfull_boxes": true,
+    "no_conversion_placeholders_or_markdown_in_tex": true,
+    "no_absolute_local_paths_in_tex": true,
+    "two_figures_three_tables": true,
+    "no_pdf_generated": true,
+    "review_snapshot_hashes_unchanged": true,
+    "original_baseline_hash_unchanged": true
+  },
+  "counts": {
+    "references": 13,
+    "labels": 18,
+    "figures": 2,
+    "tables": 3
+  },
+  "compilation": {
+    "engine": "Tectonic 0.17.0",
+    "output_format": "xdv",
+    "exit_code": 0,
+    "bibtex_completed": true,
+    "references_resolved": true,
+    "visual_qa_performed": false,
+    "warnings": {
+      "underfull_hbox_count": 12,
+      "font_shape_substitution": true,
+      "fontconfig_environment_warning": "Cannot load default config file"
+    }
+  },
+  "limitations": [
+    "Source compilation and bibliography resolution passed; no v2 PDF was generated or visually inspected.",
+    "The new diagram and table layout should be visually reviewed when PDF generation is requested.",
+    "No experimental settings were frozen and no research results were produced."
+  ],
+  "sha256": {
+    "figures/diagnosis_v2.tex": "994f8317a047b373448ccf5db8674b295283107c446e8523133d947b3fb4d8c3",
+    "IEEEtran.bst": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+    "IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    "proposal_body.tex": "109f24a71d7fcfd0434fa71a1fabd3f09900b931cf4158927ede56ccf20a6989",
+    "README.md": "c516e8454fa8d6eaf2072eb45ae19efa0a5461354ca7970204d386537c7960c8",
+    "references.bib": "11dbcb713cb1a0062254e32c8c46f129e2b1011e57b357be68eb35d9c5b7031b",
+    "REVISION_NOTES_v2.md": "d17af763f8108e0d5ed058c1368d2f0a169bb0340f58ea4bc6bf1b6bf5f37450",
+    "v2.tex": "6a86ab687315b5aa2fad54e883bf8e8d1e99bcdb06324b10a6334a1309ccbded"
+  }
+}

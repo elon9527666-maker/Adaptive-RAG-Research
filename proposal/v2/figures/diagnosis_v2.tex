@@ -1,0 +1,53 @@
+% Detailed diagnosis diagram corresponding to Method Steps 1--5.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  node distance=0.5cm,
+  box/.style={draw,rounded corners,align=center,text width=3.25cm,minimum height=1.35cm,inner sep=4pt},
+  base/.style={box,draw=gray!70,fill=gray!12},
+  studybox/.style={box,fill=white},
+  flow/.style={-{Latex[length=2mm]},thick},
+  transfer/.style={flow,dashed},
+  note/.style={font=\scriptsize,align=center}
+]
+\node[studybox] (labels) at (1.8,0) {\textbf{1. Independent targets}\\Separate assessments $A,S$\\Eligible $A=0$, resolved $S\mapsto z$\\Evidence review excludes $\hat y,H$};
+\node[base] (trainfeatures) at (6.0,0) {Fixed generator and standard features\\Training $H\mapsto x$\\pre / answer mean / last\\are alternative configurations};
+\node[base] (fit) at (10.2,0) {\textbf{2. Fit standard readouts}\\Training-fitted scaling $g$\\Logistic readout; BCE + $L_2$\\Inputs: training $(x,z)$};
+\node[studybox] (freeze) at (14.4,0) {\textbf{Probe-validation and freeze}\\Select diagnostic configuration\\Freeze feature rule, $g$, $w,b$, $\kappa$\\No test-based selection};
+\draw[flow] (trainfeatures)--node[above] {$x$}(fit);
+\draw[flow] (fit)--(freeze);
+\draw[flow] (labels.south)--++(0,-0.55)-|node[pos=0.35,below] {training labels $z$}(fit.south);
+
+\node[studybox] (attempt) at (1.8,-3.25) {Held-out eligible attempt\\$(q,C,\hat y,H)$\\Incorrectness assessed separately\\Same fixed generator};
+\node[base] (feature) at (6.0,-3.25) {\textbf{3. Extract selected feature}\\$H\mapsto x_i\mapsto g(x_i)$\\Same extraction convention\\and training-fitted transformation};
+\node[base] (score) at (10.2,-3.25) {Frozen standard linear readout\\$p_i=\sigma(w^\top g(x_i)+b)$\\Predicted EI score\\No gold labels or references};
+\node[studybox] (prediction) at (14.4,-3.25) {\textbf{4. Diagnostic output}\\$p_i\geq\kappa:\ \hat z_i=\mathrm{EI}$\\$p_i<\kappa:\ \hat z_i=\mathrm{EU}$\\Classification threshold $\kappa$};
+\draw[flow] (attempt)--(feature);
+\draw[flow] (feature)--(score);
+\draw[flow] (score)--node[above] {$p_i$}(prediction);
+\draw[transfer] (freeze.south)--++(0,-1.05)-|node[pos=0.3,above] {frozen diagnostic configuration}(score.north);
+
+\begin{scope}[on background layer]
+\node[draw=blue!65!black,dashed,thick,rounded corners,inner sep=8pt,fit=(labels)(trainfeatures)(fit)(freeze)(attempt)(feature)(score)(prediction)] (study) {};
+\end{scope}
+\node[note,text=blue!65!black,above=5pt of study] {Procedure under study: independent evidence supervision within verified failures; matched feature comparisons};
+
+\node[studybox] (policyval) at (6.0,-5.85) {Policy-validation\\Select $\tau$ from paired outcomes\\Diagnostic configuration frozen\\No test-outcome access};
+\node[studybox] (policy) at (10.2,-5.85) {\textbf{5. Recovery selection}\\$p_i\geq\tau:\ a_R$\\$p_i<\tau:\ a_V$\\Choose before viewing outcomes};
+\node[base] (evaluate) at (14.4,-5.85) {Diagnostic evaluation only\\Compare $\hat z_i$ with gold $z_i$\\Gold labels enter evaluation,\\not the prediction path};
+\draw[flow] (score)--node[right] {$p_i$}(policy);
+\draw[flow] (policyval)--node[above] {$\tau$}(policy);
+\draw[flow] (prediction)--node[right] {$\hat z_i$}(evaluate);
+
+\node[studybox] (original) at (1.8,-8.25) {Original failed attempt\\$(q,C,\hat y)$\\Each action starts afresh\\No action-to-action handoff};
+\node[base,text width=7.45cm] (actions) at (8.1,-8.25) {\textbf{Independent action executions}\\A / $a_R$: supplementary retrieval, then EVAR\\B / $a_V$: EVAR using only the original context\\Same generator, output format, and revision-token cap};
+\node[base] (paired) at (14.4,-8.25) {Paired recovery evaluation\\Selected policy vs. constants\\and offline oracle\\Accuracy and cost: Figure~\ref{fig:evaluation}};
+\draw[flow] (attempt.west)--++(-0.35,0)|-(original.west);
+\draw[flow] (original)--(actions);
+\draw[flow] (policy.south)--++(0,-0.3)-|node[pos=0.3,above] {selected action}(actions.north);
+\draw[flow] (actions)--node[above] {both outcomes}(paired);
+\end{tikzpicture}
+\caption{Independent evidence supervision and state-based diagnosis within verified incorrect RAG attempts. Steps 1--2 establish labels and fit the diagnostic model; Steps 3--4 produce and evaluate held-out predictions without using gold labels as prediction inputs. Step 5 uses the diagnostic score to select a recovery action, whose utility is evaluated separately in Figure~\ref{fig:evaluation}. Grey boxes denote established components; the blue boundary denotes their proposed study-specific use, including matched comparators. Classification threshold $\kappa$ and policy threshold $\tau$ have distinct roles. All variants of a question remain in one data partition.}
+\label{fig:diagnosis}
+\end{figure*}

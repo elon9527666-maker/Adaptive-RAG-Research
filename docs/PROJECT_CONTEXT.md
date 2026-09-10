@@ -13,7 +13,7 @@ Updated: 2026-09-10
 ## 2. 来源及适用范围
 
 - **A**：原始提案目录 `C:\Users\35526\Documents\Codex\2026-09-04\cho\outputs\ieee_adaptive_rag_proposal`。2026-09-06 正文、入口和参考文献曾原样复制为本仓库 `proposal/proposal_body.tex`、`proposal/main.tex`、`proposal/references.bib`，并保留 README 和 IEEEtran.cls。
-- **C（当前修订稿）**：2026-09-10 的 `proposal/v1.6pro-r1/main.tex` 与 `proposal_body.tex`，对应六页 `manuscript_v1.6pro-r1.pdf`。本次增量版本保留 v1.6pro 的标题、RQ1/RQ2 和 13 项 bibliography，细化既有训练目标与分类/恢复阈值，关联方法图和贯穿例子，并修正上一 PDF 的三项排版/图示问题。证据：同目录 METHOD_REVIEW.md、VALIDATION.json。文献来源审计与未决实施项仍参考 v1.6pro/；历史源稿/PDF 均保留。GitHub 根目录为 e18f859 的 v1.4，原本地旧根目录未提交内容继续保留。
+- **C（当前修订稿）**：2026-09-10 的 `proposal/v2/v2.tex` 与 `proposal_body.tex`，对应用户提供的 8 页 `manuscript_v2.pdf`。v2 基于 v1.6pro，整合 Abstract、Introduction / Contributions、Preliminaries、Proposed Method 逐模块审查；保留原题目、RQ1/RQ2、证据构造和 Related Work 至 Conclusion。来源、保留范围与审查快照见同目录 REVISION_NOTES_v2.md、review_snapshots/；归档与 PDF 已知排版问题见 REPOSITORY_RELEASE.md。v1.6pro-r1 为单独保留的历史修订，v2 不表示合并其全部改动。文献来源审计与未决实施项仍参考 v1.6pro/；历史源稿/PDF 均保留。GitHub 根目录为 e18f859 的 v1.4，原本地旧根目录未提交内容继续保留。
 - **B**：Obsidian 目录 `C:\Users\35526\Documents\Obsidian Vault\paper-reading\proposal`。本次只读，未整体导入。
 - **CONFIRMED**：A 包含具体研究提案；B 同时保留早期方向、2026-08-23 阅读与方向记录及未填完的模板。
 - 依用户指定，本文以 C 描述当前修订稿，以 A 保留设计来源、B 补充背景与演变；不把 B 的旧候选问题自动并入当前研究范围。
@@ -30,7 +30,7 @@ Updated: 2026-09-10
 - **RQ1**：Among RAG attempts known to be incorrect, can post-generation internal states distinguish contexts independently labeled as evidence-insufficient from contexts labeled as evidence-sufficient?
 - **RQ2**：Can this classification improve recovery-action selection when additional retrieval and evidence-grounded reasoning or verification are both evaluated on each failure?
 
-当前 v1.6pro-r1 拟议贡献收拢为两项：独立证据标签监督的生成后诊断方法，以及 EI 分数驱动的恢复选择策略。匹配 pre/post、correctness-trained probe、可观测/文本基线与 artifact controls 支持第一项检验；同一失败的双动作与固定策略/oracle 支持第二项检验。它们是拟议对象与评价设计，不是新算子或已有实验成果。当前阶段为 v1.6pro-r1 源稿与 PDF 审阅；实验继续暂停。
+当前 v2 拟议贡献收拢为两项：独立证据标签监督的生成后诊断方法，以及 EI 分数驱动的恢复选择策略。匹配 pre/post、correctness-trained probe、可观测/文本基线与 artifact controls 支持第一项检验；同一失败的双动作与固定策略/oracle 支持第二项检验。它们是拟议对象与评价设计，不是新算子或已有实验成果。当前阶段为 v2 源稿与用户 PDF 归档，图 1 标签重叠及末页留白待后续修订；实验继续暂停。
 
 ## 4. Adaptive RAG 背景与方向演变
 
@@ -277,7 +277,7 @@ No formal EI/EU research pipeline or experimental result has been verified yet.
 
 **USER-CONFIRMED**：本轮用户允许检查后上传 GitHub。
 
-**CONFIRMED**：用户提供 v1.5 / v1.6pro PDF，各 6 页，已逐页查看并与对应源稿核对关键内容。PDF 原样归档；未拿到原构建日志，不声称复现编译。v1.6pro 当时作为研究讨论稿归档，其 Figure 2 训练范围说明和排版问题见 docs/PDF_REVIEW_v1.6pro.md；当前 v1.6pro-r1 已修复这些问题并完成六页编译/视觉复查，见 proposal/v1.6pro-r1/METHOD_REVIEW.md。历史“未有 PDF/未检查版面”适用于源稿创建阶段，不代表当前归档情况。
+**CONFIRMED**：用户提供 v1.5 / v1.6pro PDF，各 6 页，已逐页查看并与对应源稿核对关键内容。PDF 原样归档；未拿到原构建日志，不声称复现编译。v1.6pro 当时作为研究讨论稿归档，其 Figure 2 训练范围说明和排版问题见 docs/PDF_REVIEW_v1.6pro.md；后续 v1.6pro-r1 已修复这些问题并完成六页编译/视觉复查，见 proposal/v1.6pro-r1/METHOD_REVIEW.md。历史“未有 PDF/未检查版面”适用于源稿创建阶段，不代表当前归档情况。
 
 **CONFIRMED（证据协调）**：GitHub e18f859 已包含 v1.4，当前发布基于其历史继续，保留根目录旧稿。此前本地找不到 v1.4 是范围受限的检查记录，不再作为远端缺失的判断。
 

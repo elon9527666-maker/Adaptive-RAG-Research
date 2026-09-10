@@ -1,14 +1,15 @@
-# Research manuscript — current version v1.6pro-r1
+# Research manuscript — current version v2
 
 Updated: 2026-09-10
 
-- Current source entry: `v1.6pro-r1/main.tex`.
-- Current compiled and visually checked PDF: `v1.6pro-r1/manuscript_v1.6pro-r1.pdf` (six pages).
-- Method, figure/example linkage and change audit: `v1.6pro-r1/METHOD_REVIEW.md`.
-- Build checks and hashes: `v1.6pro-r1/VALIDATION.json`.
-- Prior unmodified user PDFs: `v1.6pro/manuscript_v1.6pro.pdf` and `v1.5/manuscript_v1.5.pdf`.
-- Literature audit and operational open items: `v1.6pro/SOURCE_AUDIT_v1.6pro.md` and `v1.6pro/OPEN_ITEMS_v1.6pro.md`.
+- Current source entry: [v2/v2.tex](v2/v2.tex).
+- User-supplied PDF, archived unchanged: [v2/manuscript_v2.pdf](v2/manuscript_v2.pdf) (8 pages).
+- Original source package: [v2/v2_source.zip](v2/v2_source.zip).
+- Archive provenance and known layout issues: [v2/REPOSITORY_RELEASE.md](v2/REPOSITORY_RELEASE.md).
+- PDF checks and artifact hashes: [v2/PDF_REVIEW_v2.json](v2/PDF_REVIEW_v2.json).
+- Source-stage integration and checks: [v2/REVISION_NOTES_v2.md](v2/REVISION_NOTES_v2.md), [v2/VALIDATION_v2.json](v2/VALIDATION_v2.json).
+- Exact reviewed text snapshots: [v2/review_snapshots/](v2/review_snapshots/).
 
-The Figure 2 training-scope clarification, final-page blank column and Table I label wrapping recorded in `../docs/PDF_REVIEW_v1.6pro.md` are resolved in r1. The old review remains a dated account of the supplied PDF.
+v2 integrates the four module reviews against v1.6pro. It is not a claim that all changes from the separate v1.6pro-r1 revision have been merged. All prior source/PDF versions remain preserved. The supplied v2 PDF was inspected page by page; Figure 1 has an overlapping arrow label, and the final references page has substantial whitespace. These remain recorded for a later layout pass.
 
-GitHub root sources preserve v1.4 from e18f859; the original local working directory retains its dirty older root sources. Always choose the explicit current version directory. Experiments remain paused; manuscript revision/publication does not approve operational settings.
+The six-page v1.6pro-r1 build and its historical review remain in `v1.6pro-r1/`. Literature audits and operational open items remain in `v1.6pro/`. GitHub root sources preserve v1.4 from e18f859; the original local working directory retains its dirty older root sources. Always choose the explicit current version directory. Experiments remain paused; manuscript publication does not approve operational settings.

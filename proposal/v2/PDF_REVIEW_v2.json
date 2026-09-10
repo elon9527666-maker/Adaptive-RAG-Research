@@ -1,0 +1,59 @@
+{
+  "version": "v2",
+  "date": "2026-09-10",
+  "status": "archived_review_copy_with_known_layout_issues",
+  "original_pdf_filename": "易凡皓v2.pdf",
+  "archived_pdf": "manuscript_v2.pdf",
+  "pdf_bytes": 279944,
+  "pdf_sha256": "bce6ba8258faf403d7dec58439dde247c6721dd4dc9e1ef5064cf91d6c23a3ae",
+  "pdf_pages": 8,
+  "pdf_copied_without_modification": true,
+  "rendered_and_visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "known_layout_issues": [
+    {
+      "page": 4,
+      "issue": "Figure 1 both outcomes arrow label overlaps paired evaluation node text"
+    },
+    {
+      "page": 8,
+      "issue": "Only references 10-13 in left column; substantial whitespace"
+    }
+  ],
+  "recompiled_for_archive": false,
+  "original_build_log_available": false,
+  "byte_identical_source_to_pdf_build_verified": false,
+  "original_source_package_files_preserved_byte_for_byte": true,
+  "source_stage_validation": "VALIDATION_v2.json",
+  "source_baseline": "proposal/v1.6pro/",
+  "all_r1_changes_merged": false,
+  "publication_base_commit": "4151d6957bc486686b7732fa311917d67dd01284",
+  "experiments_run": false,
+  "protocol_frozen": false,
+  "sha256": {
+    "figures/diagnosis_v2.tex": "994f8317a047b373448ccf5db8674b295283107c446e8523133d947b3fb4d8c3",
+    "IEEEtran.bst": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+    "IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    "manuscript_v2.pdf": "bce6ba8258faf403d7dec58439dde247c6721dd4dc9e1ef5064cf91d6c23a3ae",
+    "proposal_body.tex": "109f24a71d7fcfd0434fa71a1fabd3f09900b931cf4158927ede56ccf20a6989",
+    "README.md": "c516e8454fa8d6eaf2072eb45ae19efa0a5461354ca7970204d386537c7960c8",
+    "references.bib": "11dbcb713cb1a0062254e32c8c46f129e2b1011e57b357be68eb35d9c5b7031b",
+    "REPOSITORY_RELEASE.md": "9c67cee2f1b3290fd234292bee93a0db1de068cfab38745020e4b74ad077bfc8",
+    "review_snapshots/ABSTRACT_REVIEW_02_2026-09-10.md": "a7ab78ce0eb817ef58a9699a41f635d5765b7811cfb49465967d92c16d3584a7",
+    "review_snapshots/INTRODUCTION_REVIEW_02_2026-09-10.md": "e8c93864c653f7322f981ec7e459b1a90ac6e409673922ec8f325c060739ad17",
+    "review_snapshots/PRELIMINARIES_DRAFT_01_2026-09-10.md": "f8d89d00ba541eb467192e943bd866efc42d99203b2b948a4fa938927dcbba60",
+    "review_snapshots/PROPOSED_METHOD_DRAFT_01_2026-09-10.md": "9525739945c4962bf60713b4216614701af37bb0ee9cf5a00fa2fbfe35327348",
+    "REVISION_NOTES_v2.md": "d17af763f8108e0d5ed058c1368d2f0a169bb0340f58ea4bc6bf1b6bf5f37450",
+    "v2.tex": "6a86ab687315b5aa2fad54e883bf8e8d1e99bcdb06324b10a6334a1309ccbded",
+    "v2_source.zip": "408a6f0ec163da66388d9da55dc3ab9ec52b5ae9d099a07c4ed4bbfaf81a761b",
+    "VALIDATION_v2.json": "95865e66915280990557e2e09142753ab0e5615e068ce37c1c884dd957d916aa"
+  }
+}
