@@ -1,14 +1,13 @@
 # NEXT_STEPS
 
-Updated: 2026-09-10
+Updated: 2026-09-24
 
-最高优先级：以 v2 为当前稿，后续优先处理已记录的排版问题；实验继续暂停。
+**USER-CONFIRMED**：presentation 已完成，接续 proposal 推进研究工程；详见 `POST_PRESENTATION_RESEARCH_PLAN.md`。正式实验协议仍未冻结。
 
-1. **后续排版复核**：修正 v2 PDF 第 4 页 Figure 1 的 “both outcomes” 标签重叠，并考虑压缩第 8 页孤立参考文献留白。当前归档保留用户原 PDF，见 proposal/v2/REPOSITORY_RELEASE.md。
-2. **继续逐模块内容审查**：以 v2 和 review_snapshots/ 为基准，仅落实新审核意见，保留未涉及内容；如需吸收单独 r1 修订，先逐项对照。文稿通过与执行协议批准分别记录。
-3. **继续本地工程前协调版本**：GitHub 发布使用独立副本，原本地 bfc9546 工作区仍保留未提交工作。先比较历史与文件、保留修改再整合，不用旧根目录覆盖当前版本。
-4. **用户恢复实验后冻结必要协议**：协调 OPEN_ITEMS_v1.6pro.md、PRE_SAMPLE_PROTOCOL_DRAFT.md 与当前 v2，逐项决定 A/S、token/layer/state、模型/解码、样本与 recovery，再记录 DECISIONS；不重复下载模型。
+1. **审定 A/S 与样本资格**：依据 `PROTOCOL_ALIGNMENT_REVIEW_2026-09-24.md`，把答案正确性、未决/弃答、证据充分性、OTHER、盲审及数据来源规则做成逐项可审核版本，用虚构边界案例检查工具；正式生成前再记录批准的协议。
+2. **固定模型、状态与 decoding preflight**：复用现有模型与环境；确定 token/EOS/layer/状态路径、题单、预算和事前决策规则，再运行独立 preflight。
+3. **按冻结协议建设 pilot**：构造并审核证据、按问题分组划分、生成初始回答，保存可追溯 manifest；只在合格错误样本上检验 RQ1。
+4. **随后检验 RQ2**：对每个合格失败独立运行两个恢复动作，比较固定策略与分数策略，分开报告预测和恢复结论。
+5. **维护阶段性 GitHub 记录**：每个里程碑提交脚本、配置、审核规则、结果摘要和局限；继续保护原本地未提交工作。
 
-Blocker / OPEN QUESTION：执行协议未冻结；10 题/24 小时方案未获批准；没有正式 EI/EU 结果。v2 原始源码已完成 XDV 编译与引用检查，用户 PDF 已逐页审查；归档不表示排版验收或实验批准。
-
-USER-CONFIRMED：仅用户审核，每天约 30–60 分钟；Final Presentation 2026-09-22；short paper 约 3,000–4,000 words，paper 截止日期待确认。
+**OPEN QUESTION**：10 题/24 小时单人审核方案尚未批准；v2 Figure 1 标签重叠和末页留白仍需排版修订；short paper 截止日期未确认。没有正式 EI/EU 实验结果。

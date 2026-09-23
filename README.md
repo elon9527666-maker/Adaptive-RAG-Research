@@ -10,7 +10,7 @@
 
 本项目研究：在初次 RAG 回答已被独立确认错误后，生成后的 LLM 内部状态能否区分“证据不足”和“证据充分但仍答错”，并帮助选择额外检索或原证据核对与答案修正（EVAR，候选定义）。
 
-当前阶段：v2 源码与用户 PDF 归档；8 页 PDF 已逐页检查，图 1 标签重叠及末页留白仍待排版修订。实验流程仍按用户要求暂停。已有文献阅读记录、工程可行性证据和待审核协议草案。
+当前阶段：v2 源码与用户 PDF 已归档；8 页 PDF 已逐页检查，图 1 标签重叠及末页留白仍待排版修订。用户于 2026-09-24 确认 presentation 已完成，希望继续研究工程并更新 GitHub。正式实验协议仍未冻结；近期顺序见 [docs/POST_PRESENTATION_RESEARCH_PLAN.md](docs/POST_PRESENTATION_RESEARCH_PLAN.md) 与 [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md)。已有文献阅读记录、工程可行性证据和待审核协议草案。
 **No formal EI/EU research pipeline or experimental result has been verified yet.**
 
 2026-09-08 已建立项目独立 GPU 环境，通过 CUDA 和小型 NF4 算子检查。2026-09-09 已完成固定 revision 的 Qwen2.5-7B-Instruct 下载/哈希校验与 NF4 离线工程 smoke；512/1024/2048-token 虚构短答案案例的加载、生成、full-forward 状态形状/有限性和保存读取通过，最大 PyTorch reserved peak 约 6.02 GiB。另已测量 cached-generation 与 full-forward / identical-prefix states：高度相似但不逐值等价，正式提取路径仍须冻结。6 题 synthetic decoding behavior check 中 greedy 与三个 sampling seeds 轨迹完全相同，只排除了明显终止/截断问题，不能选择正式 decoding。上述结果不冻结正式模型、量化、decoding 或状态提取协议，也没有生成 EI/EU 研究数据。环境与模型证据见 [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) 和 [docs/MODEL_FEASIBILITY.md](docs/MODEL_FEASIBILITY.md)，最新交接见 [docs/HANDOFF.md](docs/HANDOFF.md)。

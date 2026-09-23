@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT
 
-Updated: 2026-09-10
+Updated: 2026-09-24
 
 ## 1. 状态与证据约定
 
@@ -30,7 +30,7 @@ Updated: 2026-09-10
 - **RQ1**：Among RAG attempts known to be incorrect, can post-generation internal states distinguish contexts independently labeled as evidence-insufficient from contexts labeled as evidence-sufficient?
 - **RQ2**：Can this classification improve recovery-action selection when additional retrieval and evidence-grounded reasoning or verification are both evaluated on each failure?
 
-当前 v2 拟议贡献收拢为两项：独立证据标签监督的生成后诊断方法，以及 EI 分数驱动的恢复选择策略。匹配 pre/post、correctness-trained probe、可观测/文本基线与 artifact controls 支持第一项检验；同一失败的双动作与固定策略/oracle 支持第二项检验。它们是拟议对象与评价设计，不是新算子或已有实验成果。当前阶段为 v2 源稿与用户 PDF 归档，图 1 标签重叠及末页留白待后续修订；实验继续暂停。
+当前 v2 拟议贡献收拢为两项：独立证据标签监督的生成后诊断方法，以及 EI 分数驱动的恢复选择策略。匹配 pre/post、correctness-trained probe、可观测/文本基线与 artifact controls 支持第一项检验；同一失败的双动作与固定策略/oracle 支持第二项检验。它们是拟议对象与评价设计，不是新算子或已有实验成果。当前阶段为 v2 源稿与用户 PDF 归档，图 1 标签重叠及末页留白待后续修订。**USER-CONFIRMED（2026-09-24）**：presentation 已完成，用户希望继续研究工程并更新 GitHub；先对齐文稿与执行协议。正式样本生成与实验结论仍须等待必要规则冻结。
 
 ## 4. Adaptive RAG 背景与方向演变
 

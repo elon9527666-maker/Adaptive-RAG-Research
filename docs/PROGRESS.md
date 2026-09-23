@@ -1,6 +1,12 @@
 # PROGRESS
 
-Updated: 2026-09-10
+Updated: 2026-09-24
+
+## 2026-09-24：presentation 后研究工程重新进入准备阶段
+
+- **USER-CONFIRMED**：用户表示 presentation 已完成，希望接续 proposal 推进研究工程并在 GitHub 更新内容；日常 meeting 可能减少，方向性疑问仍可通过微信向 Dr. Qiao 请教。完成日期仅按本次陈述记录，不推定为 2026-09-22 当天，也不推定导师批准实验协议。
+- **CONFIRMED（仓库核对）**：联网核实 `origin/main` 为 `6213969`，当前版本为 v2；原本地 `main` 仍在 `bfc9546` 且保留大量未提交修改。为本次状态更新从 `origin/main` 建立独立 worktree，未合并或覆盖原工作目录。
+- **CONFIRMED（本次工作）**：增加 `docs/POST_PRESENTATION_RESEARCH_PLAN.md` 和 `docs/PROTOCOL_ALIGNMENT_REVIEW_2026-09-24.md`，逐项对照 v2、单独 r1 修订和预采样草案；更新 README、PROJECT_CONTEXT 与 NEXT_STEPS 的当前阶段和近期顺序。没有修改研究方法参数或 v2 提案正文，没有生成正式数据、训练 probe、运行 recovery 或获得 EI/EU 结果。
 
 以下仅记录已发生事项。CONFIRMED 表示资料有明确记录，不代表本次重新验证了论文实验。
 
